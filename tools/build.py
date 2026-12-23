@@ -36,19 +36,13 @@ def path(lang, key):
         p = SLUG[lang][key] + "/" if SLUG[lang][key] else ""
     return ("en/" if lang == "en" else "") + p
 
-# ---------- visual de cada projeto
-# painel: imagem, fundo, texto, posição, encaixe, fundo da imagem
+# ---------- imagens de cada projeto (as cores ficam no começo de assets/site.css)
 LOOK = dict(
-    capy=dict(t="jogo", panel=("capy-sol", "#0D3B36", "#FFF7E8", "89% 50%", "cover", "#FFB93F"), tile=("capy-banner", "50% 40%", "cover", "#101010"),
-              ground="#14A092", fg="#0C2B27", name="#FFF7E8", btn=("#0C2B27", "#FFF7E8"), hero=("capy-banner", "3 / 2"), accent="#FFC64A", acfg="#101010",
-              shots=["capy-1", "capy-2", "capy-4", "capy-5", "capy-3"], ar="9 / 16", next="takeone", play="com.jhflabs.capy"),
-    takeone=dict(t="jogo", panel=("takeone-art", "#000", "#E7C574", "50% 40%", "cover", "#000"), tile=("takeone-art", "50% 38%", "cover", "#101010"),
-              ground="#000", fg="#F5E6C8", name="#D9B45E", btn=("#D9B45E", "#000"), hero=("takeone-art", "1.15"), accent="#D9B45E", acfg="#000",
-              shots=["takeone-1", "takeone-2", "takeone-3", "takeone-4"], ar="1 / 2", next="cidinha", play="com.jhflabs.takeone"),
-    cidinha=dict(t="app", panel=("cidinha-art", "#26367F", "#fff", "50% 50%", "contain", "#CEE8FE"), tile=("cidinha-art", "50% 50%", "contain", "#CEE8FE"),
-              ground="#BAD1F1", fg="#16225C", name="#26367F", btn=("#26367F", "#fff"), hero=("cidinha-art", "1.2"), accent="#26367F", acfg="#fff",
-              shots=["cidinha-1", "cidinha-2", "cidinha-3", "cidinha-4"], ar="620 / 1102", next="capy", play="com.cidinha.br"),
+    capy=dict(art="capy-sol", shots=["capy-1", "capy-2", "capy-4", "capy-5", "capy-3"], ar="9 / 16", next="takeone", play="com.jhflabs.capy"),
+    takeone=dict(art="takeone-art", shots=["takeone-1", "takeone-2", "takeone-3", "takeone-4"], ar="1 / 2", next="cidinha", play="com.jhflabs.takeone"),
+    cidinha=dict(art="cidinha-art", shots=["cidinha-1", "cidinha-2", "cidinha-3", "cidinha-4"], ar="620 / 1102", next="capy", play="com.cidinha.br"),
 )
+ARROW = '<span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M7 5h8v8"/></svg></span>'
 
 def webp_size(f):
     b = f.read_bytes()
@@ -93,9 +87,13 @@ class Page:
         at = (f' class="{cls}"' if cls else "") + (f' style="{style}"' if style else "") + ("" if eager else ' loading="lazy"')
         return f'<img src="{self.up}assets/img/{n}.webp" width="{w}" height="{h}" alt="{esc(alt)}"{at}>'
 
-    def btn(self, href, text, bg="", fg=""):
-        st = f' style="--b:{bg};--c:{fg}"' if bg else ""
-        return f'<a class="btn" href="{href}"{st}>{text}</a>'
+    def btn(self, href, text, cls=""):
+        return f'<a class="btn{" " + cls if cls else ""}" href="{href}">{text}</a>'
+
+    def stores(self, k):
+        """Botões das lojas. O da App Store só aparece quando há link em config.py."""
+        ios = dict(capy=C.CAPY_IOS, takeone=C.TAKEONE_IOS).get(k)
+        return self.btn(C.PLAY + LOOK[k]["play"], "Google Play") + (self.btn(ios, "App Store") if ios else "")
 
     def mail(self, subject):
         return f"mailto:{C.EMAIL}?subject={quote(subject)}"
@@ -109,18 +107,22 @@ class Page:
             here = ' aria-current="page"' if k == self.key else ' aria-current="true"' if k == cur else ""
             nav += f'<a href="{self.a(k)}"{here}>{t}</a>'
         alt = self.up + path(other, self.key) or "./"
-        return f'''<header class="top"><a class="logo" href="{self.a('home')}">JHF LABS</a>
-<nav class="nav" aria-label="JHF Labs">{nav}<a href="{alt}" hreflang="{HTML_LANG[other]}" lang="{HTML_LANG[other]}" aria-label="{U['other_label']}">{U['other']}</a></nav></header>'''
+        nav += f'<a href="{alt}" hreflang="{HTML_LANG[other]}" lang="{HTML_LANG[other]}" aria-label="{U["other_label"]}">{U["other"]}</a>'
+        nav = f'<nav class="nav" aria-label="JHF Labs">{nav}</nav>'
+        # no celular, a mesma lista fica dentro do menu; o CSS mostra uma de cada vez
+        return f'''<header class="top"><a class="logo" href="{self.a('home')}">JHF Labs</a>
+{nav}
+<details class="menu"><summary>{U['menu']}</summary>{nav.replace(f'>{U["other"]}</a>', f'>{U["other_label"]}</a>')}</details></header>'''
 
     def footer(self):
         U = self.UI
         li = lambda items: "<ul>" + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items) + "</ul>"
-        return f'''<footer class="foot"><div class="wrap">
-<div><b>JHF LABS</b>Just Have Fun.<br>{U['place']}</div>
+        return f'''<footer class="wrap foot">
+<div><b>JHF Labs</b>Just Have Fun.<br>{U['place']}</div>
 <div><h2>{U['foot_apps']}</h2>{li([(self.a(k), NAMES[k]) for k in APPS])}</div>
 <div><h2>JHF Labs</h2>{li([(self.a('about'), self.T.ABOUT['h1']), (self.a('contact'), self.T.CONTACT['h1']), (C.INSTAGRAM, '@jhf.labs')])}</div>
 <div><h2>{U['foot_help']}</h2>{li([(self.a('support'), self.T.SUPPORT['h1']), (self.a('support') + '#' + SLUG[self.lang]['delete'], U['foot_del']), (self.a('privacy'), U['foot_priv'])])}</div>
-</div></footer>'''
+</footer>'''
 
     def write(self, title, desc, body):
         full = title if self.key == "home" else f"{title} | JHF Labs"
@@ -146,7 +148,7 @@ class Page:
 <link rel="apple-touch-icon" href="{self.up}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="{self.up}assets/site.css">
 <script src="{self.up}assets/site.js" defer></script>
 </head>
@@ -162,79 +164,68 @@ class Page:
         f.write_text(doc, encoding="utf-8")
 
     # ---------- partes repetidas
-    def head(self, cls, h1, small=False):
-        return f'<div class="{cls}">{self.header()}\n<h1 class="h1{" small" if small else ""}">{h1}</h1></div>'
+    def head(self, h1):
+        return f'{self.header()}\n<div class="title"><h1 class="h1">{h1}</h1></div>'
 
-    def picks(self, sub, current=None):
+    def band(self, k, h1):
+        """Título das páginas de um projeto, na cor dele."""
+        return f'{self.header()}\n<div class="card w band {k}">{self.img(k + "-icon", eager=True)}<h1 class="h1">{h1}</h1></div>'
+
+    def picks(self, sub, current=None, tall=False):
         out = ""
         for k in APPS:
             here = ' aria-current="page"' if k == current else ""
-            out += f'<a class="pick" href="{self.a(k + "." + sub)}"{here}>{self.img(k + "-icon", eager=True)}{NAMES[k]}</a>'
-        return f'<nav class="picks" aria-label="{self.UI["pick"]}">{out}</nav>'
+            out += f'<a class="pick {k}" href="{self.a(k + "." + sub)}"{here}>{self.img(k + "-icon", eager=True)}{NAMES[k]}</a>'
+        return f'<nav class="picks{" tall" if tall else ""}" aria-label="{self.UI["pick"]}">{out}</nav>'
 
 # ---------- páginas
 def home(p):
-    H = p.T.HOME
-    panels = tiles = ""
+    H, worlds = p.T.HOME, ""
     for k in APPS:
-        a, (im, bg, fg, pos, fit, ig) = p.T.APPS[k], LOOK[k]["panel"]
-        panels += f'<a class="pn" href="{p.a(k)}" style="--b:{bg};--c:{fg};--i:{ig}"><span class="pi">{p.img(im, style=f"object-fit:{fit};object-position:{pos}", eager=True)}</span><span class="pt"><span><b>{NAMES[k]}</b><small>{a["short"]}</small></span><span class="go">{p.UI["know"]}</span></span></a>\n'
-        im, pos, fit, ig = LOOK[k]["tile"]
-        tiles += f'''<a class="tile{' wide' if k == 'capy' else ''}" data-t="{LOOK[k]['t']}" href="{p.a(k)}"><span class="im" style="--i:{ig}">{p.img(im, style=f"object-fit:{fit};object-position:{pos}")}</span>
-<span class="hd"><h3>{NAMES[k]}</h3><span>{a['kind']}</span></span><span>{a['pitch']}</span><span class="pl">{a['plat']}</span></a>\n'''
-    chips = "".join(f'<button type="button" class="chip" data-f="{f}" aria-pressed="{"false" if f else "true"}">{t}</button>' for f, t in H["filters"])
-    block = lambda c, h, t, b: f'<section class="{c}"><div class="wrap sec two end"><h2 class="big">{h}</h2><div class="stack"><p class="lead">{t}</p>{b}</div></div></section>'
-    p.write(H["title"], H["desc"], f'''<div class="dark">{p.header()}
-<h1 class="h1 home">{H['h1']}</h1>
-<div class="ps">
-{panels}</div></div>
-<main id="main">
-<section class="wrap sec"><div class="bar"><h2 class="big">{H['catalog']}</h2><div class="btns filters" role="group" aria-label="{H['filter_label']}" hidden>{chips}</div></div>
-<div class="cat">
-{tiles}</div></section>
-{block('olive', H['who'], H['who_p'], p.btn(p.a('about'), H['who_b'], '#F7F5EF', '#101010'))}
-{block('red', H['talk'], H['talk_p'], p.btn(p.a('contact'), H['talk_b'], '#fff', '#A00407'))}
+        worlds += f'''<article class="world {k}">{p.img(LOOK[k]["art"], eager=k == "capy")}<div class="tx"><h2><a href="{p.a(k)}">{NAMES[k]}</a></h2><p>{p.T.APPS[k]["pitch"]}</p><div class="btns">{p.stores(k)}</div></div>{ARROW}</article>\n'''
+    p.write(H["title"], H["desc"], f'''{p.header()}
+<main id="main"><h1 class="home">{H['h1']}</h1>
+<div class="worlds">
+{worlds}</div>
+<section class="card meet two mc"><h2 class="mid">{H['hi']}</h2><div class="stack"><p>{H['hi_p']}</p><div class="btns">{p.btn(p.a('about'), H['who_b'])}{p.btn(p.a('contact'), H['talk_b'], 'alt')}</div></div></section>
 </main>''')
 
 def app(p, k):
     a, L, U = p.T.APPS[k], LOOK[k], p.UI
-    stores = p.btn(C.PLAY + L["play"], "Google Play", *L["btn"])
-    ios = dict(capy=C.CAPY_IOS, takeone=C.TAKEONE_IOS).get(k)
-    if ios:
-        stores += p.btn(ios, "App Store", *L["btn"])
-    elif k == "capy":
-        stores += f'<span class="btn line">{U["soon"]}</span>'
-    art, ar = L["hero"]
+    stores = p.stores(k)
+    if k == "capy" and not C.CAPY_IOS:
+        stores += f'<span class="btn soon">{U["soon"]}</span>'
     nx = L["next"]
     shots = "".join(p.img(n, alt, f"aspect-ratio:{L['ar']}" + (";object-position:50% 100%" if n == "takeone-1" else "")) for n, alt in zip(L["shots"], a["shots"]))
     facts = "".join(f"<div><dt>{x}</dt><dd>{y}</dd></div>" for x, y in a["facts"])
     cards = "".join(f"<div><h3>{x}</h3><p>{y}</p></div>" for x, y in a["cards"])
     links = "".join(f'<a href="{p.a(k + "." + s)}">{p.of(s, k)}</a>' for s in ("support", "privacy", "terms"))
-    p.write(f"{NAMES[k]}: {a['kind'][0].lower() + a['kind'][1:]}", a["pitch"], f'''<div style="background:{L['ground']};color:{L['fg']}">{p.header()}
-<div class="hero"><div class="stack"><h1 style="color:{L['name']}">{NAMES[k]}</h1><p class="kind">{a['kind']}</p><p class="line">{a['line']}</p><div class="btns">{stores}</div></div>
-{p.img(art, a['art'], f"aspect-ratio:{ar}", "art", True)}</div></div>
+    links += f'<a href="{p.a(k + ".delete")}">{a["delete"]["h1"]}</a>'
+    p.write(f"{NAMES[k]}: {a['kind'][0].lower() + a['kind'][1:]}", a["pitch"], f'''{p.header()}
 <main id="main">
+<div class="card w hero {k}"><div class="tx"><h1>{NAMES[k]}</h1><p class="kind">{a['kind']}</p><p class="line">{a['line']}</p><div class="btns">{stores}</div></div>
+{p.img(L['art'], a['art'], "", "art", True)}</div>
 <dl class="wrap facts">{facts}</dl>
-<div class="wrap shots">{shots}</div>
-<section style="background:{L['accent']};color:{L['acfg']}"><div class="wrap sec"><h2 class="big">{a['more']}</h2><div class="three">{cards}</div></div></section>
-<section class="wrap sec two"><p class="lead" style="font-weight:400">{a['about']}</p>
+<div class="shots" role="region" aria-label="{p.of('screens', k)}" tabindex="0">{shots}</div>
+<section class="card s {k}"><h2 class="big">{a['more']}</h2><div class="three">{cards}</div></section>
+<section class="wrap sec two mc"><p class="lead">{a['about']}</p>
 <div class="rows">{links}</div></section>
-<a class="next red" href="{p.a(nx)}"><span class="wrap">{p.img(nx + '-icon')}<span>{U['see']}<b>{NAMES[nx]}</b></span></span></a>
+<a class="card w next {nx}" href="{p.a(nx)}">{p.img(nx + '-icon')}<span>{U['see']}<b>{NAMES[nx]}</b></span></a>
 </main>''')
 
 def about(p):
     A = p.T.ABOUT
-    links = p.btn(p.a("contact"), A["talk"], "#C70609", "#fff") + p.btn(C.GITHUB, "GitHub") + (p.btn(C.LINKEDIN, "LinkedIn") if C.LINKEDIN else "")
-    text = "".join(f'<p style="font-size:20px">{x}</p>' for x in A["ps"])
+    links = p.btn(p.a("contact"), A["talk"]) + p.btn(C.GITHUB, "GitHub", "on") + (p.btn(C.LINKEDIN, "LinkedIn", "on") if C.LINKEDIN else "")
+    text = "".join(f'<p class="lead">{x}</p>' for x in A["ps"])
     if C.FOTO:
-        intro = f'<img src="{p.up}{C.FOTO}" alt="{A["photo"]}" style="width:100%;aspect-ratio:4/5;max-height:600px;object-fit:cover"><div class="stack"><h2 class="mid">{A["hi"]}</h2>{text}<div class="btns">{links}</div></div>'
+        intro = f'<img class="photo" src="{p.up}{C.FOTO}" alt="{A["photo"]}"><div class="stack"><h2 class="big">{A["hi"]}</h2>{text}<div class="btns">{links}</div></div>'
     else:
-        intro = f'<h2 class="big" style="text-transform:none">{A["hi"]}</h2><div class="stack">{text}<div class="btns">{links}</div></div>'
+        intro = f'<h2 class="big">{A["hi"]}</h2><div class="stack">{text}<div class="btns">{links}</div></div>'
     rows = "".join(f'<a href="{p.a(k)}">{p.img(k + "-icon")}<span><b>{NAMES[k]}</b><small>{p.T.APPS[k]["kind"]}</small></span></a>' for k in APPS)
-    p.write(A["title"], A["desc"], f'''{p.head('olive', A['h1'])}
+    p.write(A["title"], A["desc"], f'''{p.head(A['h1'])}
 <main id="main"><section class="wrap sec two">{intro}</section>
-<section class="wrap two" style="padding-bottom:var(--sec)"><h2 class="big">{A['made']}</h2><div class="rows">{rows}</div></section>
-<section class="red"><div class="wrap sec two"><h2 class="mid">{A['how']}</h2><p class="lead">{A['how_p']}</p></div></section></main>''')
+<section class="card two"><h2 class="big">{A['made']}</h2><div class="rows">{rows}</div></section>
+<section class="card dark two"><h2 class="big">{A['how']}</h2><p class="lead">{A['how_p']}</p></section></main>''')
 
 def contact(p):
     K = p.T.CONTACT
@@ -242,47 +233,48 @@ def contact(p):
     for i, s in enumerate(K["subs"]):
         tabs += f'<button type="button" role="tab" id="t{i}" aria-controls="p{i}">{s[0]}</button>'
         if len(s) > 2:
-            b = p.btn(p.a("support"), s[2], "#C70609", "#fff")
+            b = p.btn(p.a("support"), s[2])
         else:
-            b = p.btn(p.mail(s[0]), K["write"], "#C70609", "#fff") + f'<span class="any">{C.EMAIL}</span>'
+            b = p.btn(p.mail(s[0]), K["write"]) + f'<span class="any">{C.EMAIL}</span>'
         panels += f'<div class="panel" role="tabpanel" id="p{i}" aria-labelledby="t{i}"><div class="stack"><h3>{s[0]}</h3><p>{s[1]}</p>{b}<a href="{C.INSTAGRAM}">{K["insta"]}</a></div></div>\n'
-    p.write(K["title"], K["desc"], f'''{p.head('red', K['h1'])}
+    p.write(K["title"], K["desc"], f'''{p.head(K['h1'])}
 <main id="main" class="wrap sec two"><div class="stack"><h2 class="mid">{K['q']}</h2><div class="subj" role="tablist" aria-orientation="vertical" aria-label="{K['q']}" hidden>{tabs}</div></div>
 <div>{panels}</div></main>''')
 
 def support(p):
     S = p.T.SUPPORT
     rows = "".join(f'<a href="{p.a(k + ".delete")}">{p.T.APPS[k]["delete"]["h1"]}</a>' for k in APPS)
-    p.write(S["title"], S["desc"], f'''{p.head('dark', S['h1'])}
-<main id="main"><div class="wrap sec gap"><p class="lead">{S['intro']}</p>{p.picks('support')}</div>
-<section class="olive" id="{SLUG[p.lang]['delete']}"><div class="wrap sec two"><h2 class="big">{p.UI['foot_del']}</h2><div class="rows">{rows}</div></div></section></main>''')
+    p.write(S["title"], S["desc"], f'''{p.head(S['h1'])}
+<main id="main"><div class="wrap sec gap"><p class="lead">{S['intro']}</p>{p.picks('support', tall=True)}</div>
+<section class="card two" id="{SLUG[p.lang]['delete']}"><h2 class="big">{p.UI['foot_del']}</h2><div class="rows">{rows}</div></section></main>''')
 
 def app_support(p, k):
     S, a = p.T.SUPPORT, p.T.APPS[k]
     D, t = a["delete"], p.of("support", k)
     faq = "".join(f"<div><h2>{q}</h2><p>{r}</p></div>" for q, r in a["faq"])
-    p.write(t, f"{NAMES[k]}: " + "; ".join(q.rstrip("?") for q, _ in a["faq"][:3]) + ".", f'''{p.head('dark', t, True)}
-<main id="main"><div class="wrap sec gap">{p.picks('support', k)}
+    p.write(t, f"{NAMES[k]}: " + "; ".join(q.rstrip("?") for q, _ in a["faq"][:3]) + ".", f'''{p.band(k, t)}
+<main id="main"><div class="wrap sec gap">
 <div class="faq">{faq}</div>
 <p class="lead">{S['app_intro']}</p>
-<div class="btns" style="align-items:center">{p.btn(p.mail(S['subject'].format(n=NAMES[k])), p.UI['write'], '#C70609', '#fff')}<span class="any">{C.EMAIL}</span></div></div>
-<section class="olive"><div class="wrap sec two end"><h2 class="mid">{D['h1']}</h2><div class="stack"><p class="lead">{D['intro']}</p>{p.btn(p.a(k + '.delete'), D['nav'], '#F7F5EF', '#101010')}</div></div></section></main>''')
+<div class="btns">{p.btn(p.mail(S['subject'].format(n=NAMES[k])), p.UI['write'])}<span class="any">{C.EMAIL}</span></div></div>
+<section class="card s two mc {k}"><h2 class="big">{D['h1']}</h2><div class="stack"><p class="lead">{D['intro']}</p>{p.btn(p.a(k + '.delete'), D['nav'])}</div></section>
+<div class="wrap" style="padding-top:var(--sec)">{p.picks('support', k)}</div></main>''')
 
 def app_delete(p, k):
     D = p.T.APPS[k]["delete"]
     steps = "".join(f"<div><h2>{a}</h2><p>{b}</p></div>" for a, b in D["steps"])
-    p.write(D["h1"], D["intro"], f'''{p.head('olive', D['h1'], True)}
-<main id="main" class="wrap sec two"><div class="stack"><p class="lead">{D['intro']}</p>{p.btn(p.mail(D['subject']), D['btn'], '#C70609', '#fff')}<span class="any">{C.EMAIL}</span>
+    p.write(D["h1"], D["intro"], f'''{p.band(k, D['h1'])}
+<main id="main" class="wrap sec two"><div class="stack"><p class="lead">{D['intro']}</p>{p.btn(p.mail(D['subject']), D['btn'])}<span class="any">{C.EMAIL}</span>
 <p><a href="{p.a(k + '.privacy')}">{p.of('privacy', k)}</a></p></div><div class="steps">{steps}</div></main>''')
 
 def privacy(p):
     P = p.T.PRIVACY
     rows = "".join(f'<a href="{p.a(k + ".terms")}">{p.of("terms", k)}</a>' for k in APPS)
     site = "".join(f"<p>{x}</p>" for x in P["site_p"])
-    p.write(P["title"], P["desc"], f'''{p.head('dark', P['h1'])}
-<main id="main"><div class="wrap sec gap"><p class="lead">{P['intro']}</p>{p.picks('privacy')}</div>
-<section class="olive"><div class="wrap sec two"><h2 class="big">{p.T.TITLES['terms']}</h2><div class="rows">{rows}</div></div></section>
-<section class="wrap sec two"><h2 class="mid">{P['site']}</h2><div class="stack">{site}</div></section></main>''')
+    p.write(P["title"], P["desc"], f'''{p.head(P['h1'])}
+<main id="main"><div class="wrap sec gap"><p class="lead">{P['intro']}</p>{p.picks('privacy', tall=True)}</div>
+<section class="card two"><h2 class="big">{p.T.TITLES['terms']}</h2><div class="rows">{rows}</div></section>
+<section class="wrap two" style="padding-top:var(--sec)"><h2 class="big">{P['site']}</h2><div class="stack">{site}</div></section></main>''')
 
 def legal(p, k, kind):
     a, U = p.T.APPS[k], p.UI
@@ -290,22 +282,22 @@ def legal(p, k, kind):
     t = p.of(kind, k)
     if kind == "privacy":
         col = lambda h, rows: f"<section><h2>{h}</h2><dl>" + "".join(f"<dt>{x}</dt><dd>{y}</dd>" for x, y in rows) + "</dl></section>"
-        lead = f'<div class="sum"><p>{a["sum"]}<small>{U["updated"]}</small></p><div>{col(U["used"], a["data"])}{col(U["who"], a["who"])}{col(U["you"], a["you"])}</div></div>'
+        lead = f'<div class="sum {k}"><p>{a["sum"]}<small>{U["updated"]}</small></p><div>{col(U["used"], a["data"])}{col(U["who"], a["who"])}{col(U["you"], a["you"])}</div></div>'
         body = f'<p class="full">{U["full"]}</p>\n{body}'
     else:
-        lead = f'<p class="lead">{U["updated_m"]}</p>'
-    p.write(t, f"{p.T.TITLES[kind]}: {NAMES[k]}.", f'''{p.head('dark', t, True)}
-<main id="main" class="wrap sec gap">{p.picks(kind, k)}
-{lead}
+        lead = f'<p>{U["updated_m"]}</p>'
+    p.write(t, f"{p.T.TITLES[kind]}: {NAMES[k]}.", f'''{p.band(k, t)}
+<main id="main" class="wrap sec gap">{lead}
 <article class="doc">{body}</article>
-<div class="btns">{p.btn(p.a(k + '.delete'), a['delete']['nav'])}{p.btn(p.a(k + '.support'), p.of('support', k))}</div></main>''')
+<div class="btns">{p.btn(p.a(k + '.delete'), a['delete']['nav'])}{p.btn(p.a(k + '.support'), p.of('support', k), 'on')}</div>
+{p.picks(kind, k)}</main>''')
 
 def not_found():
     """404 aparece em qualquer endereço, então usa caminhos absolutos."""
     p = Page("pt", "home")
     p.up = urlparse(C.BASE_URL).path.rstrip("/") + "/"
     (t, d, b), (te, de, be) = textos_pt.UI["e404"], textos_en.UI["e404"]
-    p.write(t, d, f'''{p.head('dark', t, True)}
+    p.write(t, d, f'''{p.head(t)}
 <main id="main" class="wrap sec two"><div class="stack"><p class="lead">{d}</p>{p.btn(p.a('home'), b)}</div><div class="stack" lang="en"><p class="lead">{te}. {de}</p>{p.btn(p.up + 'en/', be)}</div></main>''')
     f = ROOT / "index.html"
     s = re.sub(r'<link rel="(?:canonical|alternate)".*\n|<meta property="og:url".*\n', "", f.read_text(encoding="utf-8"))

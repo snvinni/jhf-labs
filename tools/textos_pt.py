@@ -1,8 +1,9 @@
 """Textos em português. Políticas e termos ficam em content/pt/*.md"""
 
 UI = dict(
-    skip="Pular para o conteúdo", nav=[("home", "Catálogo"), ("about", "Sobre"), ("contact", "Contato"), ("support", "Suporte")],
-    other="EN", other_label="English version", know="Conhecer", see="Veja também", soon="iPhone em breve",
+    menu="Menu", screens_of="Telas {de}",
+    skip="Pular para o conteúdo", nav=[("home", "Jogos e apps"), ("about", "Sobre"), ("contact", "Contato"), ("support", "Suporte")],
+    other="EN", other_label="English version", see="Veja também", soon="iPhone em breve",
     support_of="Suporte {de}", privacy_of="Privacidade {de}", terms_of="Termos de uso {de}",
     updated="Atualizada em 23 de dezembro de 2026", updated_m="Atualizados em 23 de dezembro de 2026",
     write="Escrever para o suporte", pick="Escolha o jogo ou app", used="Dados usados", who="Quem recebe", you="Suas escolhas",
@@ -12,13 +13,14 @@ UI = dict(
 
 HOME = dict(
     title="JHF Labs, jogos e apps", desc="Jogos e apps da JHF Labs: Capy, Take One e Cidinha. Conheça cada um, baixe e fale com quem faz.",
-    h1="Jogos e apps da JHF&nbsp;Labs", catalog="Catálogo", filter_label="Filtrar catálogo", filters=[("", "Todos"), ("jogo", "Jogos"), ("app", "Apps")],
-    who="Quem faz os jogos e apps", who_p="A JHF Labs é um estúdio independente de São Paulo. O nome vem de Just Have Fun.", who_b="Sobre mim",
-    talk="Vamos conversar", talk_p="Parceria, imprensa, trabalho ou interesse em um dos projetos: escreva para mim.", talk_b="Entrar em contato",
+    h1="Jogos e apps da JHF&nbsp;Labs",
+    hi="Oi, eu sou o Vinícius. Crio os jogos e apps da JHF Labs, em São&nbsp;Paulo.",
+    hi_p="JHF vem de Just Have Fun: a ideia é fazer coisas boas de usar e gostosas de jogar. Gostou de algum projeto ou quer conversar? Escreva para mim.",
+    who_b="Sobre mim", talk_b="Falar comigo",
 )
 
 APPS = dict(
-    capy=dict(de="do Capy", kind="Jogo de lógica", short="Jogo de lógica", plat="Android. iPhone em breve",
+    capy=dict(de="do Capy", kind="Jogo de lógica",
         pitch="Trace um só caminho, passe por toda a lagoa e junte os filhotes na ordem.",
         line="Os filhotes se espalharam pela lagoa. Trace um só caminho com o dedo, passe por todas as casas e junte todos na ordem.",
         art="A mamãe capivara nada com quatro filhotes ao pôr do sol",
@@ -42,7 +44,7 @@ APPS = dict(
         data=[("Progresso", "Fica no aparelho e no backup do seu sistema."), ("Uso do jogo", "Fases, estrelas, tempo, modelo do aparelho, idioma e país. Até 14 meses."), ("Falhas", "O que o jogo fazia quando fechou sozinho. Até 90 dias.")],
         who=[("Google AdMob", "Identificador de publicidade e endereço IP, para mostrar e medir anúncios."), ("Google Analytics e Crashlytics", "Uso e falhas, para melhorar o jogo."), ("Google Play e Apple", "Pagamento. O cartão nunca chega até nós.")],
         you=[("Consentimento", "Em Pausa, Privacidade, onde a lei pede."), ("Rastreamento no iPhone", "Só acontece se você permitir."), ("Idade", "Feito para 13 anos ou mais.")]),
-    takeone=dict(de="do Take One", kind="Jogo de filmes e séries", short="Filmes e séries", plat="Android e iPhone",
+    takeone=dict(de="do Take One", kind="Jogo de filmes e séries",
         pitch="Adivinhe o filme em cinco cenas, da mais difícil à mais fácil.",
         line="Um título por dia, em cinco cenas, da mais difícil à mais fácil. Quanto antes você acertar, mais estrelas ganha.",
         art="Um gato preto espia por cima da cortina do cinema",
@@ -67,7 +69,7 @@ APPS = dict(
         data=[("Sem conta", "O histórico fica só no aparelho."), ("Com conta Google ou Apple", "E-mail, nome e foto públicos, apelido e tudo o que você faz no jogo."), ("Compras", "Itens comprados e código da transação, para liberar o que é seu.")],
         who=[("Google AdMob", "Dados do aparelho e endereço IP, para mostrar e medir anúncios."), ("Supabase", "Guarda na nuvem os dados de quem tem conta."), ("Google e Apple", "Login, pagamento e trechos de músicas.")],
         you=[("Ranking", "Você pode escolher não aparecer."), ("Sair ou excluir", "Em Configurações, na sua conta. A exclusão é imediata."), ("Cópia dos dados", "Peça pelo suporte.")]),
-    cidinha=dict(de="da Cidinha", kind="App de controle de vendas", short="Controle de vendas", plat="Android",
+    cidinha=dict(de="da Cidinha", kind="App de controle de vendas",
         pitch="Clientes, vendas e parcelas organizados no celular, até sem internet.",
         line="Para quem vende por conta própria: revenda, brechó, serviços. Clientes, vendas e parcelas ficam organizados no celular.",
         art="Caderno de vendas, caneta e sacola de compras",

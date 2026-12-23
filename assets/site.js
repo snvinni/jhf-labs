@@ -1,15 +1,12 @@
 // Melhorias opcionais: sem este arquivo, o site continua completo.
 document.documentElement.classList.add('js');
 
-// Filtro do catálogo
-const chips = document.querySelectorAll('.chip');
-chips.forEach((chip) => chip.addEventListener('click', () => {
-  chips.forEach((c) => c.setAttribute('aria-pressed', c === chip));
-  document.querySelectorAll('.tile').forEach((t) => {
-    t.hidden = Boolean(chip.dataset.f) && t.dataset.t !== chip.dataset.f;
-  });
-}));
-document.querySelector('.filters')?.removeAttribute('hidden');
+// Menu do celular: fecha com Esc ou ao tocar fora
+const menu = document.querySelector('.menu');
+document.addEventListener('click', (e) => { if (menu?.open && !menu.contains(e.target)) menu.open = false; });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus(); }
+});
 
 // Assuntos do contato
 const list = document.querySelector('.subj');

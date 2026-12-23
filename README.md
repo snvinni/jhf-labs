@@ -10,7 +10,7 @@ As páginas são geradas. Não edite os `index.html`: eles são refeitos a cada 
    - `tools/config.py`: e-mail, domínio, LinkedIn, foto e links das lojas
    - `tools/textos_pt.py` e `tools/textos_en.py`: textos das páginas
    - `content/pt/` e `content/en/`: políticas e termos
-   - `assets/site.css`: cores, fontes e layout
+   - `assets/site.css`: fonte, layout e as cores de cada jogo e app (no começo do arquivo)
 2. Rode `python3 tools/build.py`. Só precisa do Python, sem instalar nada.
 3. Veja no computador: `python3 -m http.server 8792` e abra http://localhost:8792
 
