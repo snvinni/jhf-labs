@@ -39,7 +39,7 @@ def path(lang, key):
 # ---------- imagens de cada projeto (as cores ficam no começo de assets/site.css)
 LOOK = dict(
     capy=dict(art="capy-sol", shots=["capy-1", "capy-2", "capy-4", "capy-5", "capy-3"], ar="9 / 16", next="takeone", play="com.jhflabs.capy"),
-    takeone=dict(art="takeone-art", shots=["takeone-1", "takeone-2", "takeone-3", "takeone-4"], ar="1 / 2", next="cidinha", play="com.jhflabs.takeone"),
+    takeone=dict(art="takeone-art", shots=[f"takeone-{{l}}-{i}" for i in range(1, 9)], ar="9 / 16", next="cidinha", play="com.jhflabs.takeone"),
     cidinha=dict(art="cidinha-art", shots=["cidinha-1", "cidinha-2", "cidinha-3", "cidinha-4"], ar="620 / 1102", next="capy", play="com.cidinha.br"),
 )
 ARROW = '<span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M7 5h8v8"/></svg></span>'
@@ -196,7 +196,7 @@ def app(p, k):
     if k == "capy" and not C.CAPY_IOS:
         stores += f'<span class="btn soon">{U["soon"]}</span>'
     nx = L["next"]
-    shots = "".join(p.img(n, alt, f"aspect-ratio:{L['ar']}" + (";object-position:50% 100%" if n == "takeone-1" else "")) for n, alt in zip(L["shots"], a["shots"]))
+    shots = "".join(p.img(n.format(l=p.lang), alt, f"aspect-ratio:{L['ar']}") for n, alt in zip(L["shots"], a["shots"]))
     facts = "".join(f"<div><dt>{x}</dt><dd>{y}</dd></div>" for x, y in a["facts"])
     cards = "".join(f"<div><h3>{x}</h3><p>{y}</p></div>" for x, y in a["cards"])
     links = "".join(f'<a href="{p.a(k + "." + s)}">{p.of(s, k)}</a>' for s in ("support", "privacy", "terms"))
