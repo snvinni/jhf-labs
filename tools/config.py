@@ -5,7 +5,7 @@
 BASE_URL = "https://snvinni.github.io/jhf-labs"
 
 # E-mail que aparece em contato, suporte e políticas. PREENCHA antes de publicar.
-EMAIL = "contato@exemplo.com"
+EMAIL = "vini.snascimento00@gmail.com"
 
 INSTAGRAM = "https://instagram.com/jhf.labs"
 GITHUB = "https://github.com/snvinni"
