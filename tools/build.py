@@ -110,7 +110,7 @@ class Page:
         nav += f'<a href="{alt}" hreflang="{HTML_LANG[other]}" lang="{HTML_LANG[other]}" aria-label="{U["other_label"]}">{U["other"]}</a>'
         nav = f'<nav class="nav" aria-label="JHF Labs">{nav}</nav>'
         # no celular, a mesma lista fica dentro do menu; o CSS mostra uma de cada vez
-        return f'''<header class="top"><a class="logo" href="{self.a('home')}">JHF Labs</a>
+        return f'''<header class="top"><a class="logo" href="{self.a('home')}"><img src="{self.up}assets/logo.svg" width="213" height="40" alt="JHF Labs, Just Have Fun"></a>
 {nav}
 <details class="menu"><summary>{U['menu']}</summary>{nav.replace(f'>{U["other"]}</a>', f'>{U["other_label"]}</a>')}</details></header>'''
 
