@@ -31,4 +31,10 @@ Para os outros, troque `capy` por `takeone` ou `cidinha`. Neles, a exclusão fic
 
 O GitHub Pages publica a branch `main`, pasta raiz: https://snvinni.github.io/jhf-labs/
 
-Para usar um domínio próprio, troque `BASE_URL` em `tools/config.py`, gere de novo, crie o arquivo `CNAME` na raiz com o domínio e configure o domínio em Settings, Pages.
+## Vercel e domínio próprio
+
+`vercel.json` já diz à Vercel que o site é só arquivos prontos, sem montagem. A barra no fim dos endereços (`trailingSlash`) é obrigatória: as páginas usam caminhos relativos e perdem o estilo sem ela. `.vercelignore` deixa de fora o que não é página.
+
+Ao ligar o domínio: troque `BASE_URL` em `tools/config.py`, rode `python3 tools/build.py` e publique.
+
+Não desligue o GitHub Pages nem crie um `CNAME`: os endereços antigos podem estar nas lojas e nos jogos já instalados.
