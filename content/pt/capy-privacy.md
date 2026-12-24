@@ -1,4 +1,4 @@
-Esta política vale para o jogo Capy (com.jhflabs.capy), para Android e iPhone, feito pela JHF Labs. [Leer en español](https://snvinni.github.io/capy-privacy/).
+Esta política vale para o jogo Capy (com.jhflabs.capy), para Android e iPhone, feito pela JHF Labs. [Leer en español](#es).
 
 ## Em resumo
 
