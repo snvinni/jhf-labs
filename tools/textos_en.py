@@ -97,6 +97,15 @@ APPS = dict(
         data=[("You", "Name and phone. Email, photo and Pix key are optional."), ("Your customers", "The name, phone, email and photo you add."), ("Your sales", "Products, amounts, installments and dates.")],
         who=[("Google Firebase", "Sign-in and cloud copy, only if you use an account."), ("Google Play", "Subscription payment."), ("Advertisers", "None. The app has no ads and doesn't sell data.")],
         you=[("Stay offline", "The whole app works without an account."), ("Photos", "The app only uses the images you choose."), ("Delete", "In the app's Profile, and through support.")]),
+    salsicha=dict(name="Let the Dachs Out", de="Let the Dachs Out", updated="Updated December 24, 2026",
+        faq=[("I lost my progress", "It's kept on your device and, if you use your system's backup, in your Google account or iCloud. Restore the backup when you change phones."),
+             ("I'm stuck on a level", "Undo or restart as often as you like: there are no lives and no clock. You also get three hints a day. A level cleared with a hint is worth up to two stars."),
+             ("How do I open the next place?", "Clear the levels in your current place and collect the stars the map asks for. You can replay old levels to improve your stars."),
+             ("I want to delete my data", "Uninstall the game. If your system's backup is on, delete the copy in your Google account or iCloud. We don't receive or keep anything.")],
+        sum="The game does not collect or send any of your data.",
+        data=[("Progress", "Levels, stars, hints, dog outfits and settings. They stay on your device and in your system's backup."), ("Sign-up", "There is none. The game doesn't ask for your name, email, location, photos or contacts.")],
+        who=[("No one", "The game has no ads, purchases or usage tracking, and doesn't need the internet.")],
+        you=[("Delete everything", "Uninstall the game."), ("Backup", "Turn it on or off in your device settings.")]),
 )
 
 ABOUT = dict(title="About me", desc="Who makes the games and apps at JHF Labs.", h1="About me", hi="Hi, I'm Vinícius.",
@@ -115,6 +124,6 @@ CONTACT = dict(title="Contact", desc="Talk to JHF Labs about partnerships, press
 SUPPORT = dict(title="Support", desc="Help with Capy, Take One and Cidinha, and how to delete your account.", h1="Support", intro="Choose a game or app to see answers and contact details.", app_intro="If the answer isn't here, email support. Tell us your device model and the app version.", subject="Support: {n}")
 PRIVACY = dict(title="Privacy and terms", desc="Privacy policies and terms of use for Capy, Take One and Cidinha.", h1="Privacy", intro="Each game and app has its own policy. See what data it uses, who it's shared with and what you can control.",
     site="This website", site_p=["This website has no sign-up, ads, cookies or visitor tracking.",
-        "It's hosted on GitHub Pages and uses fonts from Google Fonts. To deliver the pages and fonts, GitHub and Google receive your IP address and browser type.",
+        "It's hosted on Vercel, with a copy on GitHub Pages, and uses fonts from Google Fonts. To deliver the pages and fonts, these companies receive your IP address and browser type.",
         "If you write to us, we only use your email address to reply."])
 TITLES = dict(privacy="Privacy policy", terms="Terms of use")

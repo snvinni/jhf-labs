@@ -25,6 +25,8 @@ Mudou uma política? Troque também a data em `updated` e `updated_m`, nos dois 
 | Termos | `/capy/termos/` | `/en/capy/terms/` |
 | Exclusão | `/capy/apagar-dados/` | `/en/capy/delete-data/` |
 
+O Salsicha ainda não foi lançado: tem só privacidade e suporte (`/salsicha/privacidade/`, `/en/salsicha/privacy/`), fora do catálogo. A lista é `SOON`, em `tools/build.py`. A política em espanhol fica em `content/es/` e entra no fim da página.
+
 Para os outros, troque `capy` por `takeone` ou `cidinha`. Neles, a exclusão fica em `/excluir-conta/` e `/delete-account/`.
 
 ## Publicar

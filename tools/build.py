@@ -17,6 +17,9 @@ LANGS = dict(pt=textos_pt, en=textos_en)
 HTML_LANG = dict(pt="pt-BR", en="en")
 NAMES = dict(capy="Capy", takeone="Take One", cidinha="Cidinha")
 APPS = list(NAMES)
+# ainda não lançados: só têm suporte e privacidade, que as lojas pedem antes, e não aparecem no catálogo, nas listas nem no sitemap.
+# No lançamento, passe para NAMES e LOOK e complete os textos.
+SOON = ["salsicha"]
 esc = lambda s: html.escape(s, quote=True)
 
 # ---------- endereços
@@ -78,6 +81,9 @@ class Page:
 
     def a(self, key):
         return (self.up + path(self.lang, key)) or "./"
+
+    def name(self, k):
+        return self.T.APPS[k].get("name") or NAMES[k]
 
     def of(self, kind, k):
         return self.UI[kind + "_of"].format(de=self.T.APPS[k]["de"])
@@ -250,14 +256,18 @@ def support(p):
 
 def app_support(p, k):
     S, a = p.T.SUPPORT, p.T.APPS[k]
-    D, t = a["delete"], p.of("support", k)
+    D, t = a.get("delete"), p.of("support", k)
+    if D:
+        extra = f'''<section class="card s two mc {k}"><h2 class="big">{D['h1']}</h2><div class="stack"><p class="lead">{D['intro']}</p>{p.btn(p.a(k + '.delete'), D['nav'])}</div></section>'''
+    else:
+        extra = f'''<section class="card s two mc {k}"><h2 class="big">{p.T.TITLES['privacy']}</h2><div class="stack"><p class="lead">{a['sum']}</p>{p.btn(p.a(k + '.privacy'), p.of('privacy', k))}</div></section>'''
     faq = "".join(f"<div><h2>{q}</h2><p>{r}</p></div>" for q, r in a["faq"])
-    p.write(t, f"{NAMES[k]}: " + "; ".join(q.rstrip("?") for q, _ in a["faq"][:3]) + ".", f'''{p.band(k, t)}
+    p.write(t, f"{p.name(k)}: " + "; ".join(q.rstrip("?") for q, _ in a["faq"][:3]) + ".", f'''{p.band(k, t)}
 <main id="main"><div class="wrap sec gap">
 <div class="faq">{faq}</div>
 <p class="lead">{S['app_intro']}</p>
-<div class="btns">{p.btn(p.mail(S['subject'].format(n=NAMES[k])), p.UI['write'])}<span class="any">{C.EMAIL}</span></div></div>
-<section class="card s two mc {k}"><h2 class="big">{D['h1']}</h2><div class="stack"><p class="lead">{D['intro']}</p>{p.btn(p.a(k + '.delete'), D['nav'])}</div></section>
+<div class="btns">{p.btn(p.mail(S['subject'].format(n=p.name(k))), p.UI['write'])}<span class="any">{C.EMAIL}</span></div></div>
+{extra}
 <div class="wrap" style="padding-top:var(--sec)">{p.picks('support', k)}</div></main>''')
 
 def app_delete(p, k):
@@ -282,14 +292,18 @@ def legal(p, k, kind):
     t = p.of(kind, k)
     if kind == "privacy":
         col = lambda h, rows: f"<section><h2>{h}</h2><dl>" + "".join(f"<dt>{x}</dt><dd>{y}</dd>" for x, y in rows) + "</dl></section>"
-        lead = f'<div class="sum {k}"><p>{a["sum"]}<small>{U["updated"]}</small></p><div>{col(U["used"], a["data"])}{col(U["who"], a["who"])}{col(U["you"], a["you"])}</div></div>'
+        lead = f'<div class="sum {k}"><p>{a["sum"]}<small>{a.get("updated") or U["updated"]}</small></p><div>{col(U["used"], a["data"])}{col(U["who"], a["who"])}{col(U["you"], a["you"])}</div></div>'
         body = f'<p class="full">{U["full"]}</p>\n{body}'
     else:
         lead = f'<p>{U["updated_m"]}</p>'
-    p.write(t, f"{p.T.TITLES[kind]}: {NAMES[k]}.", f'''{p.band(k, t)}
+    es = ROOT / f"content/es/{k}-{kind}.md"
+    if es.exists():
+        body += f'</article>\n<article class="doc" id="es" lang="es">{markdown(es.read_text(encoding="utf-8"), p.a)}'
+    delete = p.btn(p.a(k + ".delete"), a["delete"]["nav"]) if "delete" in a else ""
+    p.write(t, f"{p.T.TITLES[kind]}: {p.name(k)}.", f'''{p.band(k, t)}
 <main id="main" class="wrap sec gap">{lead}
 <article class="doc">{body}</article>
-<div class="btns">{p.btn(p.a(k + '.delete'), a['delete']['nav'])}{p.btn(p.a(k + '.support'), p.of('support', k), 'on')}</div>
+<div class="btns">{delete}{p.btn(p.a(k + '.support'), p.of('support', k), 'on')}</div>
 {p.picks(kind, k)}</main>''')
 
 def not_found():
@@ -305,7 +319,7 @@ def not_found():
 
 def build():
     # apaga só as pastas que este script gera
-    for d in [*APPS, "en", *(SLUG["pt"][k] for k in ("about", "contact", "support", "privacy"))]:
+    for d in [*APPS, *SOON, "en", *(SLUG["pt"][k] for k in ("about", "contact", "support", "privacy"))]:
         shutil.rmtree(ROOT / d, ignore_errors=True)
     not_found()  # passa por index.html, por isso vem antes da home
     subs = dict(support=app_support, delete=app_delete, privacy=lambda p, k: legal(p, k, "privacy"), terms=lambda p, k: legal(p, k, "terms"))
@@ -318,10 +332,13 @@ def build():
             app(Page(lang, k), k); keys.append((lang, k))
             for s, fn in subs.items():
                 fn(Page(lang, f"{k}.{s}"), k); keys.append((lang, f"{k}.{s}"))
+        for k in SOON:
+            for s in ("support", "privacy"):
+                subs[s](Page(lang, f"{k}.{s}"), k)
     urls = "\n".join(f"<url><loc>{C.BASE_URL}/{path(l, k)}</loc></url>" for l, k in keys)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {C.BASE_URL}/sitemap.xml\n")
-    print(f"{len(keys)} páginas e a 404")
+    print(f"{len(keys)} páginas, {len(SOON) * 4} de jogos por lançar e a 404")
     if C.EMAIL.endswith("@exemplo.com"):
         print("ATENÇÃO: falta o e-mail de contato em tools/config.py. Não publique assim.")
 

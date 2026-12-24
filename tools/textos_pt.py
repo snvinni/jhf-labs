@@ -97,6 +97,15 @@ APPS = dict(
         data=[("Você", "Nome e telefone. E-mail, foto e chave Pix são opcionais."), ("Seus clientes", "Nome, telefone, e-mail e foto que você cadastrar."), ("Suas vendas", "Produtos, valores, parcelas e datas.")],
         who=[("Google Firebase", "Login e cópia na nuvem, só se você entrar com uma conta."), ("Google Play", "Pagamento da assinatura."), ("Anunciantes", "Ninguém. O app não exibe anúncios nem vende dados.")],
         you=[("Ficar offline", "O app funciona inteiro sem conta."), ("Fotos", "O app usa só as imagens que você escolher."), ("Excluir", "Pelo Perfil, no app, e pelo suporte.")]),
+    salsicha=dict(name="Sai, Salsicha!", de="do Sai, Salsicha!", updated="Atualizada em 24 de dezembro de 2026",
+        faq=[("Perdi meu progresso", "Ele fica no aparelho e, se você usa o backup do sistema, na sua conta Google ou no iCloud. Restaure o backup ao trocar de celular."),
+             ("Travei em uma fase", "Desfaça ou recomece quantas vezes quiser: não há vidas nem relógio. Também há três dicas por dia. Fase vencida com dica vale até duas estrelas."),
+             ("Como abro o próximo lugar?", "Vença as fases do lugar atual e junte as estrelas que o mapa pede. Dá para repetir fases antigas e melhorar as estrelas."),
+             ("Quero apagar meus dados", "Desinstale o jogo. Se o backup do sistema estiver ligado, apague a cópia na sua conta Google ou no iCloud. Nós não recebemos nem guardamos nada.")],
+        sum="O jogo não coleta nem envia nenhum dado seu.",
+        data=[("Progresso", "Fases, estrelas, dicas, roupas dos cachorros e ajustes. Ficam no aparelho e no backup do seu sistema."), ("Cadastro", "Não existe. O jogo não pede nome, e-mail, localização, fotos nem contatos.")],
+        who=[("Ninguém", "O jogo não tem anúncios, compras nem medição de uso, e não precisa de internet.")],
+        you=[("Apagar tudo", "Desinstale o jogo."), ("Backup", "Ligue ou desligue nos ajustes do aparelho.")]),
 )
 
 ABOUT = dict(title="Sobre mim", desc="Quem faz os jogos e apps da JHF Labs.", h1="Sobre mim", hi="Oi, eu sou o Vinícius.",
@@ -115,6 +124,6 @@ CONTACT = dict(title="Contato", desc="Fale com a JHF Labs sobre parceria, impren
 SUPPORT = dict(title="Suporte", desc="Ajuda com Capy, Take One e Cidinha, e como excluir sua conta.", h1="Suporte", intro="Escolha o jogo ou app para ver as respostas e o contato.", app_intro="Se a resposta não estiver aqui, escreva para o suporte. Conte o modelo do aparelho e a versão do app.", subject="Suporte: {n}")
 PRIVACY = dict(title="Privacidade e termos", desc="Políticas de privacidade e termos de uso de Capy, Take One e Cidinha.", h1="Privacidade", intro="Cada jogo e app tem uma política própria. Veja quais dados ele usa, com quem são compartilhados e o que você pode controlar.",
     site="Este site", site_p=["Este site não tem cadastro, anúncios, cookies nem medição de visitas.",
-        "Ele fica hospedado no GitHub Pages e usa letras do Google Fonts. Para entregar as páginas e as letras, o GitHub e o Google recebem seu endereço IP e o tipo do seu navegador.",
+        "Ele fica hospedado na Vercel, com uma cópia no GitHub Pages, e usa letras do Google Fonts. Para entregar as páginas e as letras, essas empresas recebem seu endereço IP e o tipo do seu navegador.",
         "Se você escrever para nós, usamos seu e-mail só para responder."])
 TITLES = dict(privacy="Política de privacidade", terms="Termos de uso")

@@ -12,6 +12,7 @@
 /* fundo, texto, botão, texto do botão, tom claro */
 .capy{--w:#FFB93F;--wf:#4A2208;--wb:#4A2208;--wt:#fff;--ws:#FFF1D6}
 .takeone{--w:#000;--wf:#F3DDA6;--wb:#E7C574;--wt:#1A1206;--ws:#F6EEDC}
+.salsicha{--w:#B83526;--wf:#FFF3DC;--wb:#7A2015;--wt:#fff;--ws:#FBEBDD}
 .cidinha{--w:#CEE7FD;--wf:#1E2C70;--wb:#2B3C9B;--wt:#fff;--ws:#E9F4FE}
 
 *,*::before,*::after{box-sizing:border-box}
