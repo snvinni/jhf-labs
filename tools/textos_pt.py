@@ -20,7 +20,7 @@ HOME = dict(
 )
 
 APPS = dict(
-    capy=dict(de="do Capy", kind="Jogo de lógica",
+    capy=dict(updated="Atualizada em 24 de dezembro de 2026", de="do Capy", kind="Jogo de lógica",
         pitch="Trace um só caminho, passe por toda a lagoa e junte os filhotes na ordem.",
         line="Os filhotes se espalharam pela lagoa. Trace um só caminho com o dedo, passe por todas as casas e junte todos na ordem.",
         art="A mamãe capivara nada com quatro filhotes ao pôr do sol",
@@ -41,7 +41,7 @@ APPS = dict(
                    ("O que não é apagado", "O registro de compras continua na Google Play ou na App Store, que têm regras próprias.")],
             btn="Pedir por e-mail", subject="Apagar dados do Capy"),
         sum="Sem cadastro. O jogo tem anúncios, e isso envolve dados.",
-        data=[("Progresso", "Fica no aparelho e no backup do seu sistema."), ("Uso do jogo", "Fases, estrelas, tempo, modelo do aparelho, idioma e país. Até 14 meses."), ("Falhas", "O que o jogo fazia quando fechou sozinho. Até 90 dias.")],
+        data=[("Progresso", "Fica no aparelho e no backup do seu sistema."), ("Uso do jogo", "O que você faz no jogo, como fases, estrelas, filhotes e anúncios vistos, e o modelo do aparelho, idioma e país. Até 14 meses."), ("Falhas", "O que o jogo fazia quando fechou sozinho. Até 90 dias.")],
         who=[("Google AdMob", "Identificador de publicidade e endereço IP, para mostrar e medir anúncios."), ("Google Analytics e Crashlytics", "Uso e falhas, para melhorar o jogo."), ("Google Play e Apple", "Pagamento. O cartão nunca chega até nós.")],
         you=[("Consentimento", "Em Pausa, Privacidade, onde a lei pede."), ("Rastreamento no iPhone", "Só acontece se você permitir."), ("Idade", "Feito para 13 anos ou mais.")]),
     takeone=dict(de="do Take One", updated="Atualizada em 24 de dezembro de 2026", kind="Jogo de filmes, trilhas e games",

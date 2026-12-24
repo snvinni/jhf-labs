@@ -20,7 +20,7 @@ HOME = dict(
 )
 
 APPS = dict(
-    capy=dict(de="Capy", kind="Logic game",
+    capy=dict(updated="Updated December 24, 2026", de="Capy", kind="Logic game",
         pitch="Draw a single path, cross the whole pond and gather the pups in order.",
         line="The pups have wandered all over the pond. Draw a single path with your finger, cross every square and gather them in order.",
         art="Mama capybara swims with four pups at sunset",
@@ -41,7 +41,7 @@ APPS = dict(
                    ("What isn't deleted", "Your purchase record stays with Google Play or the App Store, which have their own rules.")],
             btn="Request by email", subject="Delete my Capy data"),
         sum="No sign-up. The game has ads, and ads involve data.",
-        data=[("Progress", "Stays on your device and in your system's backup."), ("Game usage", "Levels, stars, time, device model, language and country. Up to 14 months."), ("Crashes", "What the game was doing when it crashed. Up to 90 days.")],
+        data=[("Progress", "Stays on your device and in your system's backup."), ("Game usage", "What you do in the game, such as levels, stars, pups and ads seen, plus device model, language and country. Up to 14 months."), ("Crashes", "What the game was doing when it crashed. Up to 90 days.")],
         who=[("Google AdMob", "Advertising ID and IP address, to show and measure ads."), ("Google Analytics and Crashlytics", "Usage and crashes, to improve the game."), ("Google Play and Apple", "Payment. Your card details never reach us.")],
         you=[("Consent", "In Pause, Privacy choices, where the law requires it."), ("Tracking on iPhone", "Only happens if you allow it."), ("Age", "Made for people aged 13 and over.")]),
     takeone=dict(de="Take One", updated="Updated December 24, 2026", kind="Movie, soundtrack and video game quiz",

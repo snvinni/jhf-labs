@@ -10,7 +10,7 @@ This policy covers the game Capy (com.jhflabs.capy) for Android and iPhone, made
 ## What data, and why
 
 - **Ads (Google AdMob):** advertising ID and other device identifiers, IP address (used to estimate your region), interactions with ads and diagnostic data. Used to show and measure ads and prevent fraud.
-- **Game usage (Google Analytics for Firebase):** levels started and won, stars, hints, lives lost, time, device model, Android or iOS version, language, country and an installation identifier. Used to improve the game. We do not use it to personalize ads.
+- **Game usage (Google Analytics for Firebase):** tutorial steps, levels started, won and left, stars, hints, lives lost, time, worlds reached and opened, Pond of the day, pups and their accessories, album, ads and offers shown, when you open the share option and when the game asks for a review, device model, Android or iOS version, language, country and an installation identifier. Used to improve the game. We do not use it to personalize ads.
 - **Crashes (Firebase Crashlytics):** when the game crashes, what it was doing, the device model and an installation identifier. Used to fix the problem.
 - **Purchases:** payment for the ad-free version is handled by Google Play on Android or by Apple on iPhone. We do not receive your card details. We only record that the purchase was made.
 
