@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://snvinni.github.io/jhf-labs/sitemap.xml
+Sitemap: https://jhflabs.com/sitemap.xml

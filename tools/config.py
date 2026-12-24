@@ -1,8 +1,8 @@
 """Dados que mudam de vez em quando. Depois de editar: python3 tools/build.py"""
 
-# Endereço público do site, sem barra no final. Ao comprar o domínio, troque aqui
-# e crie o arquivo CNAME (veja o README).
-BASE_URL = "https://snvinni.github.io/jhf-labs"
+# Endereço público do site, sem barra no final. Ao mudar de domínio, troque aqui
+# e gere de novo (veja o README).
+BASE_URL = "https://jhflabs.com"
 
 # E-mail que aparece em contato, suporte e políticas. PREENCHA antes de publicar.
 EMAIL = "vini.snascimento00@gmail.com"

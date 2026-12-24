@@ -35,6 +35,8 @@ O GitHub Pages publica a branch `main`, pasta raiz: https://snvinni.github.io/jh
 
 `vercel.json` já diz à Vercel que o site é só arquivos prontos, sem montagem. A barra no fim dos endereços (`trailingSlash`) é obrigatória: as páginas usam caminhos relativos e perdem o estilo sem ela. `.vercelignore` deixa de fora o que não é página. O desvio de `/jhf-labs/` serve à 404, que usa caminhos absolutos do endereço do GitHub enquanto o `BASE_URL` for ele.
 
-Ao ligar o domínio: troque `BASE_URL` em `tools/config.py`, rode `python3 tools/build.py` e publique.
+O domínio é o `jhflabs.com` (`BASE_URL` em `tools/config.py`). Para mudar: troque ali, rode `python3 tools/build.py` e publique.
+
+`app-ads.txt` autoriza os anúncios dos apps e precisa ficar na raiz do domínio que aparece como site do desenvolvedor nas lojas. É cópia do que está em `playtakeone.com`: se um mudar, mude o outro.
 
 Não desligue o GitHub Pages nem crie um `CNAME`: os endereços antigos podem estar nas lojas e nos jogos já instalados.
