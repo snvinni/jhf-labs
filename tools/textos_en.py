@@ -12,7 +12,7 @@ UI = dict(
 )
 
 HOME = dict(
-    title="JHF Labs, games and apps", desc="Games and apps by JHF Labs: Capy, Take One and Cidinha. Explore each one, download it and talk to the person who makes them.",
+    title="JHF Labs, games and apps", desc="Games and apps by JHF Labs: Capy, Let the Dachs Out, Take One and Cidinha. Explore each one, download it and talk to the person who makes them.",
     h1="Games and apps by JHF&nbsp;Labs",
     hi="Hi, I’m Vinícius. I make the games and apps at JHF Labs, in São&nbsp;Paulo.",
     hi_p="JHF stands for Just Have Fun: the idea is to make things that are good to use and fun to play. Like one of the projects, or want to talk? Write to me.",
@@ -99,7 +99,17 @@ APPS = dict(
         data=[("You", "Name and phone. Email, photo and Pix key are optional."), ("Your customers", "The name, phone, email and photo you add."), ("Your sales", "Products, amounts, installments and dates.")],
         who=[("Google Firebase", "Sign-in and cloud copy, only if you use an account."), ("Google Play", "Subscription payment."), ("Advertisers", "None. The app has no ads and doesn't sell data.")],
         you=[("Stay offline", "The whole app works without an account."), ("Photos", "The app only uses the images you choose."), ("Delete", "In the app's Profile, and through support.")]),
-    salsicha=dict(name="Let the Dachs Out", de="Let the Dachs Out", updated="Updated December 24, 2026",
+    salsicha=dict(name="Let the Dachs Out", de="Let the Dachs Out", updated="Updated December 24, 2026", kind="Puzzle",
+        pitch="Let the dachshunds out of the yard, one at a time.",
+        line="The yard is packed with dachshunds, all in each other's way. Tap one and it walks where its nose points. Let them all out in the right order!",
+        art="A dachshund made of stitched felt stretches in the sun, with three dressed-up friends behind",
+        facts=[("Platform", "Android"), ("Languages", "English, Portuguese and Spanish"), ("Internet", "Not needed"), ("Price", "Free, no ads")],
+        shots=["Let the dogs out of the yard!", "Tap: it goes where it looks", "300 levels across ten places", "And more and more dogs!", "Dress up your pack your way", "No lives, no clock, no rush"],
+        more="What's in the game",
+        cards=[("300 levels", "The trip starts in the backyard and ends on the Moon. After it comes the endless walk."),
+               ("16 looks", "A sweater, a raincoat, sushi, an astronaut suit. You earn them all by playing."),
+               ("No rush", "There are no lives and no clock. Made a mistake? Undo it. Stuck? You get three free hints a day.")],
+        about="There are ten places, from a night train to an opera house, all in hand-stitched felt style. The stars you collect open the next one.",
         faq=[("I lost my progress", "It's kept on your device and, if you use your system's backup, in your Google account or iCloud. Restore the backup when you change phones."),
              ("I'm stuck on a level", "Undo or restart as often as you like: there are no lives and no clock. You also get three hints a day. A level cleared with a hint is worth up to two stars."),
              ("How do I open the next place?", "Clear the levels in your current place and collect the stars the map asks for. You can replay old levels to improve your stars."),
@@ -112,9 +122,9 @@ APPS = dict(
 
 ABOUT = dict(title="About me", desc="Who makes the games and apps at JHF Labs.", h1="About me", hi="Hi, I'm Vinícius.",
     ps=["I make the games and apps at JHF Labs, in São Paulo, Brazil. The name comes from Just Have Fun: the idea is to make things that are good to use and fun to play.",
-        "I have three published projects today: two games, Capy and Take One, and Cidinha, an app for people who sell on their own."],
+        "I have four published projects today: three games, Capy, Let the Dachs Out and Take One, and Cidinha, an app for people who sell on their own."],
     talk="Talk to me", photo="Portrait of Vinícius", made="What I've published", how="How I work",
-    how_p="All three projects use Kotlin and Compose Multiplatform: the same base works for Android and iPhone. I take care of each one from the code to the store page.")
+    how_p="All four projects use Kotlin and Compose Multiplatform: the same base works for Android and iPhone. I take care of each one from the code to the store page.")
 
 CONTACT = dict(title="Contact", desc="Talk to JHF Labs about partnerships, press, work or interest in a project.", h1="Contact", q="What would you like to talk about?", write="Write an email", insta="@jhf.labs on Instagram",
     subs=[("Interest in a project", "Want to license, invest in or bring one of the games or apps somewhere new? Tell me which one and what you have in mind."),
@@ -123,8 +133,8 @@ CONTACT = dict(title="Contact", desc="Talk to JHF Labs about partnerships, press
           ("Work", "Tell me about the project or role, the timeline and how you prefer to talk."),
           ("Help with a game or app", "The support page has answers for each project and shows how to delete your account.", "Open support")])
 
-SUPPORT = dict(title="Support", desc="Help with Capy, Take One and Cidinha, and how to delete your account.", h1="Support", intro="Choose a game or app to see answers and contact details.", app_intro="If the answer isn't here, email support. Tell us your device model and the app version.", subject="Support: {n}")
-PRIVACY = dict(title="Privacy and terms", desc="Privacy policies and terms of use for Capy, Take One and Cidinha.", h1="Privacy", intro="Each game and app has its own policy. See what data it uses, who it's shared with and what you can control.",
+SUPPORT = dict(title="Support", desc="Help with Capy, Let the Dachs Out, Take One and Cidinha, and how to delete your account.", h1="Support", intro="Choose a game or app to see answers and contact details.", app_intro="If the answer isn't here, email support. Tell us your device model and the app version.", subject="Support: {n}")
+PRIVACY = dict(title="Privacy and terms", desc="Privacy policies and terms of use for Capy, Let the Dachs Out, Take One and Cidinha.", h1="Privacy", intro="Each game and app has its own policy. See what data it uses, who it's shared with and what you can control.",
     site="This website", site_p=["This website has no sign-up, ads, cookies or visitor tracking.",
         "It's hosted on Vercel, with a copy on GitHub Pages, and uses fonts from Google Fonts. To deliver the pages and fonts, these companies receive your IP address and browser type.",
         "If you write to us, we only use your email address to reply."])

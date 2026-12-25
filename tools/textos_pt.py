@@ -12,7 +12,7 @@ UI = dict(
 )
 
 HOME = dict(
-    title="JHF Labs, jogos e apps", desc="Jogos e apps da JHF Labs: Capy, Take One e Cidinha. Conheça cada um, baixe e fale com quem faz.",
+    title="JHF Labs, jogos e apps", desc="Jogos e apps da JHF Labs: Capy, “Sai, Salsicha!”, Take One e Cidinha. Conheça cada um, baixe e fale com quem faz.",
     h1="Jogos e apps da JHF&nbsp;Labs",
     hi="Oi, eu sou o Vinícius. Crio os jogos e apps da JHF Labs, em São&nbsp;Paulo.",
     hi_p="JHF vem de Just Have Fun: a ideia é fazer coisas boas de usar e gostosas de jogar. Gostou de algum projeto ou quer conversar? Escreva para mim.",
@@ -99,7 +99,17 @@ APPS = dict(
         data=[("Você", "Nome e telefone. E-mail, foto e chave Pix são opcionais."), ("Seus clientes", "Nome, telefone, e-mail e foto que você cadastrar."), ("Suas vendas", "Produtos, valores, parcelas e datas.")],
         who=[("Google Firebase", "Login e cópia na nuvem, só se você entrar com uma conta."), ("Google Play", "Pagamento da assinatura."), ("Anunciantes", "Ninguém. O app não exibe anúncios nem vende dados.")],
         you=[("Ficar offline", "O app funciona inteiro sem conta."), ("Fotos", "O app usa só as imagens que você escolher."), ("Excluir", "Pelo Perfil, no app, e pelo suporte.")]),
-    salsicha=dict(name="Sai, Salsicha!", de="do Sai, Salsicha!", updated="Atualizada em 24 de dezembro de 2026",
+    salsicha=dict(name="Sai, Salsicha!", de="do Sai, Salsicha!", updated="Atualizada em 24 de dezembro de 2026", kind="Quebra-cabeça",
+        pitch="Solte os cachorros salsicha do quintal, cada um na sua vez.",
+        line="O quintal está entupido de cachorros salsicha, uns travando os outros. Toque em um e ele anda para onde o focinho aponta. Solte todos na ordem certa!",
+        art="Um cachorro salsicha de feltro bordado se espreguiça ao sol, com três amigos vestidos atrás",
+        facts=[("Plataforma", "Android"), ("Idiomas", "Português, inglês e espanhol"), ("Internet", "Não precisa"), ("Preço", "Grátis, sem anúncios")],
+        shots=["Solte os cachorros do quintal!", "Toque: ele sai para onde olha", "300 fases em dez lugares", "E cada vez mais cachorro!", "Vista a matilha do seu jeito", "Sem vidas, sem relógio, sem pressa"],
+        more="O que tem no jogo",
+        cards=[("300 fases", "A viagem começa no quintal e termina na Lua. Depois dela vem o passeio sem fim."),
+               ("16 visuais", "De suéter, de capa de chuva, de sushi, de astronauta. Todos se ganham jogando."),
+               ("Sem pressa", "Não há vidas nem relógio. Errou, é só desfazer. Travou, há três dicas de graça por dia.")],
+        about="São dez lugares, do trem noturno à ópera, tudo com jeito de feltro bordado à mão. As estrelas que você junta abrem o próximo.",
         faq=[("Perdi meu progresso", "Ele fica no aparelho e, se você usa o backup do sistema, na sua conta Google ou no iCloud. Restaure o backup ao trocar de celular."),
              ("Travei em uma fase", "Desfaça ou recomece quantas vezes quiser: não há vidas nem relógio. Também há três dicas por dia. Fase vencida com dica vale até duas estrelas."),
              ("Como abro o próximo lugar?", "Vença as fases do lugar atual e junte as estrelas que o mapa pede. Dá para repetir fases antigas e melhorar as estrelas."),
@@ -112,9 +122,9 @@ APPS = dict(
 
 ABOUT = dict(title="Sobre mim", desc="Quem faz os jogos e apps da JHF Labs.", h1="Sobre mim", hi="Oi, eu sou o Vinícius.",
     ps=["Crio os jogos e apps da JHF Labs, em São Paulo. O nome vem de Just Have Fun: a ideia é fazer coisas boas de usar e gostosas de jogar.",
-        "Hoje tenho três projetos publicados: dois jogos, o Capy e o Take One, e a Cidinha, um app para quem vende por conta própria."],
+        "Hoje tenho quatro projetos publicados: três jogos, o Capy, o “Sai, Salsicha!” e o Take One, e a Cidinha, um app para quem vende por conta própria."],
     talk="Falar comigo", photo="Retrato de Vinícius", made="O que já publiquei", how="Como eu trabalho",
-    how_p="Os três projetos usam Kotlin e Compose Multiplatform: a mesma base serve para Android e iPhone. Cuido de cada um do código à página da loja.")
+    how_p="Os quatro projetos usam Kotlin e Compose Multiplatform: a mesma base serve para Android e iPhone. Cuido de cada um do código à página da loja.")
 
 CONTACT = dict(title="Contato", desc="Fale com a JHF Labs sobre parceria, imprensa, trabalho ou interesse em um projeto.", h1="Contato", q="Sobre o que você quer falar?", write="Escrever e-mail", insta="@jhf.labs no Instagram",
     subs=[("Interesse em um projeto", "Quer licenciar, investir ou levar um dos jogos ou apps para outro lugar? Conte qual deles e o que você tem em mente."),
@@ -123,8 +133,8 @@ CONTACT = dict(title="Contato", desc="Fale com a JHF Labs sobre parceria, impren
           ("Trabalho", "Conte sobre o projeto ou a vaga, o prazo e como prefere conversar."),
           ("Ajuda com um jogo ou app", "A página de suporte tem as respostas de cada projeto e mostra como excluir sua conta.", "Abrir o suporte")])
 
-SUPPORT = dict(title="Suporte", desc="Ajuda com Capy, Take One e Cidinha, e como excluir sua conta.", h1="Suporte", intro="Escolha o jogo ou app para ver as respostas e o contato.", app_intro="Se a resposta não estiver aqui, escreva para o suporte. Conte o modelo do aparelho e a versão do app.", subject="Suporte: {n}")
-PRIVACY = dict(title="Privacidade e termos", desc="Políticas de privacidade e termos de uso de Capy, Take One e Cidinha.", h1="Privacidade", intro="Cada jogo e app tem uma política própria. Veja quais dados ele usa, com quem são compartilhados e o que você pode controlar.",
+SUPPORT = dict(title="Suporte", desc="Ajuda com Capy, “Sai, Salsicha!”, Take One e Cidinha, e como excluir sua conta.", h1="Suporte", intro="Escolha o jogo ou app para ver as respostas e o contato.", app_intro="Se a resposta não estiver aqui, escreva para o suporte. Conte o modelo do aparelho e a versão do app.", subject="Suporte: {n}")
+PRIVACY = dict(title="Privacidade e termos", desc="Políticas de privacidade e termos de uso de Capy, “Sai, Salsicha!”, Take One e Cidinha.", h1="Privacidade", intro="Cada jogo e app tem uma política própria. Veja quais dados ele usa, com quem são compartilhados e o que você pode controlar.",
     site="Este site", site_p=["Este site não tem cadastro, anúncios, cookies nem medição de visitas.",
         "Ele fica hospedado na Vercel, com uma cópia no GitHub Pages, e usa letras do Google Fonts. Para entregar as páginas e as letras, essas empresas recebem seu endereço IP e o tipo do seu navegador.",
         "Se você escrever para nós, usamos seu e-mail só para responder."])

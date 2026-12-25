@@ -15,11 +15,11 @@ import textos_en, textos_pt
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = dict(pt=textos_pt, en=textos_en)
 HTML_LANG = dict(pt="pt-BR", en="en")
-NAMES = dict(capy="Capy", takeone="Take One", cidinha="Cidinha")
+NAMES = dict(capy="Capy", salsicha="Sai, Salsicha!", takeone="Take One", cidinha="Cidinha")
 APPS = list(NAMES)
 # ainda não lançados: só têm suporte e privacidade, que as lojas pedem antes, e não aparecem no catálogo, nas listas nem no sitemap.
 # No lançamento, passe para NAMES e LOOK e complete os textos.
-SOON = ["salsicha"]
+SOON = []
 esc = lambda s: html.escape(s, quote=True)
 
 # ---------- endereços
@@ -41,11 +41,16 @@ def path(lang, key):
 
 # ---------- imagens de cada projeto (as cores ficam no começo de assets/site.css)
 LOOK = dict(
-    capy=dict(art="capy-sol", shots=["capy-1", "capy-2", "capy-4", "capy-5", "capy-3"], ar="9 / 16", next="takeone", play="com.jhflabs.capy"),
+    capy=dict(art="capy-sol", shots=["capy-1", "capy-2", "capy-4", "capy-5", "capy-3"], ar="9 / 16", next="salsicha", play="com.jhflabs.capy"),
+    salsicha=dict(art="salsicha-art", shots=[f"salsicha-{{l}}-{i}" for i in range(1, 7)], ar="9 / 16", next="takeone", play="com.jhflabs.salsicha"),
     takeone=dict(art="takeone-art", shots=[f"takeone-{{l}}-{i}" for i in range(1, 9)], ar="9 / 16", next="cidinha", play="com.jhflabs.takeone"),
     cidinha=dict(art="cidinha-art", shots=["cidinha-1", "cidinha-2", "cidinha-3", "cidinha-4"], ar="620 / 1102", next="capy", play="com.cidinha.br"),
 )
 ARROW = '<span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M7 5h8v8"/></svg></span>'
+
+def has(sub, k):
+    """O Salsicha não tem cadastro nem coleta nada: fica sem página de exclusão e sem termos."""
+    return "delete" in textos_pt.APPS[k] if sub == "delete" else sub != "terms" or (ROOT / f"content/pt/{k}-terms.md").exists()
 
 def webp_size(f):
     b = f.read_bytes()
@@ -125,7 +130,7 @@ class Page:
         li = lambda items: "<ul>" + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items) + "</ul>"
         return f'''<footer class="wrap foot">
 <div><b>JHF Labs</b>Just Have Fun.<br>{U['place']}</div>
-<div><h2>{U['foot_apps']}</h2>{li([(self.a(k), NAMES[k]) for k in APPS])}</div>
+<div><h2>{U['foot_apps']}</h2>{li([(self.a(k), self.name(k)) for k in APPS])}</div>
 <div><h2>JHF Labs</h2>{li([(self.a('about'), self.T.ABOUT['h1']), (self.a('contact'), self.T.CONTACT['h1']), (C.INSTAGRAM, '@jhf.labs')])}</div>
 <div><h2>{U['foot_help']}</h2>{li([(self.a('support'), self.T.SUPPORT['h1']), (self.a('support') + '#' + SLUG[self.lang]['delete'], U['foot_del']), (self.a('privacy'), U['foot_priv'])])}</div>
 </footer>'''
@@ -179,16 +184,16 @@ class Page:
 
     def picks(self, sub, current=None, tall=False):
         out = ""
-        for k in APPS:
+        for k in filter(lambda k: has(sub, k), APPS):
             here = ' aria-current="page"' if k == current else ""
-            out += f'<a class="pick {k}" href="{self.a(k + "." + sub)}"{here}>{self.img(k + "-icon", eager=True)}{NAMES[k]}</a>'
+            out += f'<a class="pick {k}" href="{self.a(k + "." + sub)}"{here}>{self.img(k + "-icon", eager=True)}{self.name(k)}</a>'
         return f'<nav class="picks{" tall" if tall else ""}" aria-label="{self.UI["pick"]}">{out}</nav>'
 
 # ---------- páginas
 def home(p):
     H, worlds = p.T.HOME, ""
     for k in APPS:
-        worlds += f'''<article class="world {k}">{p.img(LOOK[k]["art"], eager=k == "capy")}<div class="tx"><h2><a href="{p.a(k)}">{NAMES[k]}</a></h2><p>{p.T.APPS[k]["pitch"]}</p><div class="btns">{p.stores(k)}</div></div>{ARROW}</article>\n'''
+        worlds += f'''<article class="world {k}">{p.img(LOOK[k]["art"], eager=k in ("capy", "salsicha"))}<div class="tx"><h2><a href="{p.a(k)}">{p.name(k)}</a></h2><p>{p.T.APPS[k]["pitch"]}</p><div class="btns">{p.stores(k)}</div></div>{ARROW}</article>\n'''
     p.write(H["title"], H["desc"], f'''{p.header()}
 <main id="main"><h1 class="home">{H['h1']}</h1>
 <div class="worlds">
@@ -205,18 +210,19 @@ def app(p, k):
     shots = "".join(p.img(n.format(l=p.lang), alt, f"aspect-ratio:{L['ar']}") for n, alt in zip(L["shots"], a["shots"]))
     facts = "".join(f"<div><dt>{x}</dt><dd>{y}</dd></div>" for x, y in a["facts"])
     cards = "".join(f"<div><h3>{x}</h3><p>{y}</p></div>" for x, y in a["cards"])
-    links = "".join(f'<a href="{p.a(k + "." + s)}">{p.of(s, k)}</a>' for s in ("support", "privacy", "terms"))
-    links += f'<a href="{p.a(k + ".delete")}">{a["delete"]["h1"]}</a>'
-    p.write(f"{NAMES[k]}: {a['kind'][0].lower() + a['kind'][1:]}", a["pitch"], f'''{p.header()}
+    links = "".join(f'<a href="{p.a(k + "." + s)}">{p.of(s, k)}</a>' for s in ("support", "privacy", "terms") if has(s, k))
+    if has("delete", k):
+        links += f'<a href="{p.a(k + ".delete")}">{a["delete"]["h1"]}</a>'
+    p.write(f"{p.name(k)}: {a['kind'][0].lower() + a['kind'][1:]}", a["pitch"], f'''{p.header()}
 <main id="main">
-<div class="card w hero {k}"><div class="tx"><h1>{NAMES[k]}</h1><p class="kind">{a['kind']}</p><p class="line">{a['line']}</p><div class="btns">{stores}</div></div>
+<div class="card w hero {k}"><div class="tx"><h1>{p.name(k)}</h1><p class="kind">{a['kind']}</p><p class="line">{a['line']}</p><div class="btns">{stores}</div></div>
 {p.img(L['art'], a['art'], "", "art", True)}</div>
 <dl class="wrap facts">{facts}</dl>
 <div class="shots" role="region" aria-label="{p.of('screens', k)}" tabindex="0">{shots}</div>
 <section class="card s {k}"><h2 class="big">{a['more']}</h2><div class="three">{cards}</div></section>
 <section class="wrap sec two mc"><p class="lead">{a['about']}</p>
 <div class="rows">{links}</div></section>
-<a class="card w next {nx}" href="{p.a(nx)}">{p.img(nx + '-icon')}<span>{U['see']}<b>{NAMES[nx]}</b></span></a>
+<a class="card w next {nx}" href="{p.a(nx)}">{p.img(nx + '-icon')}<span>{U['see']}<b>{p.name(nx)}</b></span></a>
 </main>''')
 
 def get(p, k):
@@ -241,7 +247,7 @@ def about(p):
         intro = f'<img class="photo" src="{p.up}{C.FOTO}" alt="{A["photo"]}"><div class="stack"><h2 class="big">{A["hi"]}</h2>{text}<div class="btns">{links}</div></div>'
     else:
         intro = f'<h2 class="big">{A["hi"]}</h2><div class="stack">{text}<div class="btns">{links}</div></div>'
-    rows = "".join(f'<a href="{p.a(k)}">{p.img(k + "-icon")}<span><b>{NAMES[k]}</b><small>{p.T.APPS[k]["kind"]}</small></span></a>' for k in APPS)
+    rows = "".join(f'<a href="{p.a(k)}">{p.img(k + "-icon")}<span><b>{p.name(k)}</b><small>{p.T.APPS[k]["kind"]}</small></span></a>' for k in APPS)
     p.write(A["title"], A["desc"], f'''{p.head(A['h1'])}
 <main id="main"><section class="wrap sec two">{intro}</section>
 <section class="card two"><h2 class="big">{A['made']}</h2><div class="rows">{rows}</div></section>
@@ -263,7 +269,7 @@ def contact(p):
 
 def support(p):
     S = p.T.SUPPORT
-    rows = "".join(f'<a href="{p.a(k + ".delete")}">{p.T.APPS[k]["delete"]["h1"]}</a>' for k in APPS)
+    rows = "".join(f'<a href="{p.a(k + ".delete")}">{p.T.APPS[k]["delete"]["h1"]}</a>' for k in APPS if has("delete", k))
     p.write(S["title"], S["desc"], f'''{p.head(S['h1'])}
 <main id="main"><div class="wrap sec gap"><p class="lead">{S['intro']}</p>{p.picks('support', tall=True)}</div>
 <section class="card two" id="{SLUG[p.lang]['delete']}"><h2 class="big">{p.UI['foot_del']}</h2><div class="rows">{rows}</div></section></main>''')
@@ -293,7 +299,7 @@ def app_delete(p, k):
 
 def privacy(p):
     P = p.T.PRIVACY
-    rows = "".join(f'<a href="{p.a(k + ".terms")}">{p.of("terms", k)}</a>' for k in APPS)
+    rows = "".join(f'<a href="{p.a(k + ".terms")}">{p.of("terms", k)}</a>' for k in APPS if has("terms", k))
     site = "".join(f"<p>{x}</p>" for x in P["site_p"])
     p.write(P["title"], P["desc"], f'''{p.head(P['h1'])}
 <main id="main"><div class="wrap sec gap"><p class="lead">{P['intro']}</p>{p.picks('privacy', tall=True)}</div>
@@ -345,6 +351,7 @@ def build():
         for k in APPS:
             app(Page(lang, k), k); keys.append((lang, k))
             for s, fn in subs.items():
+                if not has(s, k): continue
                 fn(Page(lang, f"{k}.{s}"), k); keys.append((lang, f"{k}.{s}"))
         get(Page(lang, "capy.get"), "capy")  # fora do sitemap: é a chegada dos anúncios
         for k in SOON:

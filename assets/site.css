@@ -83,6 +83,8 @@ a{color:inherit;text-underline-offset:4px}
 .world img{position:absolute;z-index:-1;left:0;right:0;bottom:0;width:100%;object-fit:cover}
 .world.capy img{height:64%;object-position:93% 50%;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}
 .world.takeone img{height:62%;object-position:50% 22%;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%)}
+.world.salsicha h2{font-size:38px;padding-right:44px}
+.world.salsicha img{height:58%;object-position:96% 100%;-webkit-mask:linear-gradient(#0000,#000 18%);mask:linear-gradient(#0000,#000 18%)}
 .world.cidinha img{height:56%;object-fit:contain;object-position:50% 100%}
 .meet{margin-top:14px}
 @media (max-width:819px) and (min-height:640px){.world{position:sticky;top:12px}}
@@ -91,11 +93,13 @@ a{color:inherit;text-underline-offset:4px}
   .world{height:560px}
   .world .tx{padding:40px 42px 0}
   .world .go{top:36px;right:36px;width:54px;height:54px}
-  .world.capy{grid-column:1/-1;height:clamp(440px,50vw,760px)}
-  .world.capy .tx{padding:clamp(36px,4.4vw,60px)}
+  .world.capy,.world.salsicha{grid-column:1/-1;height:clamp(440px,50vw,760px)}
+  .world.capy .tx,.world.salsicha .tx{padding:clamp(36px,4.4vw,60px)}
   .world.capy h2{font-size:clamp(64px,8vw,116px)}
-  .world.capy .tx p{max-width:19em}
-  .world.capy img{height:100%;object-position:50% 100%;-webkit-mask:none;mask:none}
+  .world.salsicha h2{font-size:clamp(52px,6.4vw,92px);padding-right:0}
+  .world.capy .tx p,.world.salsicha .tx p{max-width:19em}
+  .world.capy img,.world.salsicha img{height:100%;object-position:50% 100%;-webkit-mask:none;mask:none}
+  .world.salsicha img{object-position:100% 100%}
   .meet{margin-top:20px}
 }
 
@@ -108,12 +112,15 @@ a{color:inherit;text-underline-offset:4px}
 .hero .art{width:100%;object-fit:cover;align-self:end}
 .hero.capy .art{aspect-ratio:1.15;object-position:93% 50%;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}
 .hero.takeone .art{aspect-ratio:1.1;object-position:50% 30%;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%)}
+.hero.salsicha h1{font-size:clamp(46px,7.6vw,112px)}
+.hero.salsicha .art{aspect-ratio:1.05;object-position:95% 100%;-webkit-mask:linear-gradient(#0000,#000 18%);mask:linear-gradient(#0000,#000 18%)}
 .hero.cidinha .art{aspect-ratio:1.15;object-fit:contain;padding:10px 20px 20px}
 @media (min-width:820px){
   .hero{grid-template-columns:1fr 1fr;min-height:560px}
   .hero .tx{padding-bottom:clamp(28px,4.6vw,68px);padding-right:0}
-  .hero .art,.hero.capy .art,.hero.takeone .art,.hero.cidinha .art{height:100%;aspect-ratio:auto;min-height:0;position:relative}
-  .hero.capy .art,.hero.takeone .art{-webkit-mask:linear-gradient(90deg,#0000,#000 30%);mask:linear-gradient(90deg,#0000,#000 30%)}
+  .hero .art,.hero.capy .art,.hero.takeone .art,.hero.salsicha .art,.hero.cidinha .art{height:100%;aspect-ratio:auto;min-height:0;position:relative}
+  .hero.salsicha .art{object-position:100% 100%}
+  .hero.capy .art,.hero.takeone .art,.hero.salsicha .art{-webkit-mask:linear-gradient(90deg,#0000,#000 30%);mask:linear-gradient(90deg,#0000,#000 30%)}
 }
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:22px 28px;padding-top:36px;padding-bottom:4px}
 .facts dt{color:var(--muted);font-size:15px}.facts dd{font-weight:600}

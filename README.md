@@ -25,7 +25,9 @@ Mudou uma política? Troque também a data em `updated` e `updated_m`, nos dois 
 | Termos | `/capy/termos/` | `/en/capy/terms/` |
 | Exclusão | `/capy/apagar-dados/` | `/en/capy/delete-data/` |
 
-O Salsicha ainda não foi lançado: tem só privacidade e suporte (`/salsicha/privacidade/`, `/en/salsicha/privacy/`), fora do catálogo. A lista é `SOON`, em `tools/build.py`. A política em espanhol fica em `content/es/` e entra no fim da página.
+O Sai, Salsicha! não coleta nada, então não tem termos nem página de exclusão. Quem ainda vai ser lançado entra em `SOON`, em `tools/build.py`: ganha só privacidade e suporte, fora do catálogo. A política em espanhol fica em `content/es/` e entra no fim da página.
+
+O desenho do cartão do Salsicha sai do repositório do jogo (teste `ArtesDaLojaTest.site`) e as telas, de `marketing/loja/artes/android`.
 
 Para os outros, troque `capy` por `takeone` ou `cidinha`. Neles, a exclusão fica em `/excluir-conta/` e `/delete-account/`.
 
