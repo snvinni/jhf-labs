@@ -113,11 +113,11 @@ APPS = dict(
         faq=[("Perdi meu progresso", "Ele fica no aparelho e, se você usa o backup do sistema, na sua conta Google ou no iCloud. Restaure o backup ao trocar de celular."),
              ("Travei em uma fase", "Desfaça ou recomece quantas vezes quiser: não há vidas nem relógio. Também há três dicas por dia. Fase vencida com dica vale até duas estrelas."),
              ("Como abro o próximo lugar?", "Vença as fases do lugar atual e junte as estrelas que o mapa pede. Dá para repetir fases antigas e melhorar as estrelas."),
-             ("Quero apagar meus dados", "Desinstale o jogo. Se o backup do sistema estiver ligado, apague a cópia na sua conta Google ou no iCloud. Nós não recebemos o seu progresso. Sobre os anúncios, veja a política de privacidade.")],
-        sum="O jogo não pede cadastro. A partir da versão 1.1, mostra anúncios do Google, sem personalização.",
-        data=[("Progresso", "Fases, estrelas, dicas, roupas dos cachorros e ajustes. Ficam no aparelho e no backup do seu sistema."), ("Cadastro", "Não existe. O jogo não pede nome, e-mail, localização, fotos nem contatos."), ("Anúncios, desde a versão 1.1", "Endereço IP, identificadores do aparelho, interações e diagnóstico.")],
-        who=[("Google AdMob", "Recebe os dados dos anúncios, desde a versão 1.1."), ("Mais ninguém", "Seu progresso não é enviado para nós.")],
-        you=[("Consentimento", "Onde a lei exige, o jogo pergunta antes. Para mudar: Ajustes, Escolhas de anúncios."), ("Apagar o progresso", "Desinstale o jogo."), ("Backup", "Ligue ou desligue nos ajustes do aparelho.")]),
+             ("Quero apagar meus dados", "Desinstale o jogo. Se o backup do sistema estiver ligado, apague a cópia na sua conta Google ou no iCloud. Nós não recebemos o seu progresso. Se você aceitou a medição, desligue em Ajustes, \"Ajudar a melhorar o jogo\": o envio para, e o que já foi é apagado no prazo da política de privacidade.")],
+        sum="O jogo não pede cadastro. No Android, só mede o uso de quem aceita. A partir da versão 1.1, mostra anúncios do Google, sem personalização.",
+        data=[("Progresso", "Fases, estrelas, dicas, roupas dos cachorros e ajustes. Ficam no aparelho e no backup do seu sistema."), ("Cadastro", "Não existe. O jogo não pede nome, e-mail, localização, fotos nem contatos."), ("Uso do jogo, só se você aceitar", "Fases, toques, tempo, modelo do aparelho, região aproximada e um código sorteado. Até 2 meses, mais a limpeza mensal."), ("Anúncios, desde a versão 1.1", "Endereço IP, identificadores do aparelho, interações e diagnóstico.")],
+        who=[("Google Analytics", "Recebe a medição, só se você aceitar. Parte pode ir ao Google Ads, para saber se os nossos anúncios funcionam."), ("Google AdMob", "Recebe os dados dos anúncios, desde a versão 1.1.")],
+        you=[("Medição", "O jogo pergunta antes. Para mudar: Ajustes, \"Ajudar a melhorar o jogo\"."), ("Consentimento dos anúncios", "Onde a lei exige, o jogo pergunta antes. Para mudar: Ajustes, Escolhas de anúncios."), ("Apagar o progresso", "Desinstale o jogo."), ("Backup", "Ligue ou desligue nos ajustes do aparelho.")]),
 )
 
 ABOUT = dict(title="Sobre mim", desc="Quem faz os jogos e apps da JHF Labs.", h1="Sobre mim", hi="Oi, eu sou o Vinícius.",
