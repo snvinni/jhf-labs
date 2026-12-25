@@ -31,3 +31,22 @@ if (list) {
   list.hidden = false;
   show(0);
 }
+
+// Página de baixar: a loja do aparelho vem primeiro, e o Google Play recebe a origem que está no endereço
+const stores = document.querySelector('.stores');
+if (stores) {
+  const [ios, play] = ['ios', 'play'].map((s) => stores.querySelector(`[data-store=${s}]`));
+  const ua = navigator.userAgent;
+  const first = /android/i.test(ua) ? play : /iphone|ipad|ipod/i.test(ua) ? ios : null;
+  if (first) {
+    stores.prepend(first);
+    (first === ios ? play : ios).classList.add('other');
+  }
+  const from = new URLSearchParams(location.search);
+  const utm = ['source', 'medium', 'campaign'].map((k) => [`utm_${k}`, from.get(`utm_${k}`)]).filter(([, v]) => /^[\w.-]{1,60}$/.test(v ?? ''));
+  if (utm.some(([k]) => k === 'utm_source')) {
+    const link = new URL(play.href);
+    link.searchParams.set('referrer', new URLSearchParams(utm).toString());
+    play.href = link;
+  }
+}

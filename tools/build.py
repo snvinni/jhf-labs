@@ -24,8 +24,8 @@ esc = lambda s: html.escape(s, quote=True)
 
 # ---------- endereços
 SLUG = dict(
-    pt=dict(home="", about="sobre", contact="contato", support="suporte", privacy="privacidade", terms="termos", delete="excluir-conta", wipe="apagar-dados"),
-    en=dict(home="", about="about", contact="contact", support="support", privacy="privacy", terms="terms", delete="delete-account", wipe="delete-data"),
+    pt=dict(home="", about="sobre", contact="contato", support="suporte", privacy="privacidade", terms="termos", delete="excluir-conta", wipe="apagar-dados", get="baixar"),
+    en=dict(home="", about="about", contact="contact", support="support", privacy="privacy", terms="terms", delete="delete-account", wipe="delete-data", get="download"),
 )
 
 def path(lang, key):
@@ -130,7 +130,7 @@ class Page:
 <div><h2>{U['foot_help']}</h2>{li([(self.a('support'), self.T.SUPPORT['h1']), (self.a('support') + '#' + SLUG[self.lang]['delete'], U['foot_del']), (self.a('privacy'), U['foot_priv'])])}</div>
 </footer>'''
 
-    def write(self, title, desc, body):
+    def write(self, title, desc, body, foot=None, index=True):
         full = title if self.key == "home" else f"{title} | JHF Labs"
         url = lambda l: f"{C.BASE_URL}/{path(l, self.key)}"
         alts = "\n".join(f'<link rel="alternate" hreflang="{h}" href="{url(l)}">' for h, l in [("pt-BR", "pt"), ("en", "en"), ("x-default", "en")])
@@ -139,7 +139,7 @@ class Page:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(full)}</title>
+{"" if index else '<meta name="robots" content="noindex">' + chr(10)}<title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url(self.lang)}">
 {alts}
@@ -161,7 +161,7 @@ class Page:
 <body>
 <a class="skip" href="#main">{self.UI['skip']}</a>
 {body}
-{self.footer()}
+{self.footer() if foot is None else foot}
 </body>
 </html>
 '''
@@ -218,6 +218,20 @@ def app(p, k):
 <div class="rows">{links}</div></section>
 <a class="card w next {nx}" href="{p.a(nx)}">{p.img(nx + '-icon')}<span>{U['see']}<b>{NAMES[nx]}</b></span></a>
 </main>''')
+
+def get(p, k):
+    """Página curta para links de anúncio e da bio: só as duas lojas. assets/site.js põe na frente a loja do aparelho
+    e passa adiante, para o Google Play, a origem que veio no endereço (utm_source, utm_medium e utm_campaign)."""
+    a, L = p.T.APPS[k], LOOK[k]
+    G = a["get"]
+    play = C.PLAY + L["play"] + "&amp;referrer=" + quote(f"utm_source=jhflabs&utm_medium=site&utm_campaign={k}-baixar", safe="")
+    store = lambda s, href: f'<a class="store" data-store="{s}" href="{href}"><b>{G[s][0]}</b><small>{G[s][1]}</small></a>'
+    shots = "".join(p.img(n.format(l=p.lang), alt, f"aspect-ratio:{L['ar']}") for n, alt in zip(L["shots"], a["shots"]))
+    p.write(G["title"], G["line"], f'''<main id="main" class="get {k}">
+<div class="card w">{p.img(L["art"], a["art"], "", "art", True)}<div class="tx"><h1>{NAMES[k]}</h1><p class="line">{G["line"]}</p>
+<div class="stores">{store("ios", C.CAPY_IOS)}{store("play", play)}</div><p class="small">{G["small"]}</p></div></div>
+<div class="shots" role="region" aria-label="{p.of('screens', k)}" tabindex="0">{shots}</div>
+</main>''', f'''<footer class="wrap getfoot"><a href="{p.a(k)}">{G["more"]}</a><a href="{p.a(k + ".privacy")}">{p.of("privacy", k)}</a><a href="{p.a(k + ".support")}">{p.of("support", k)}</a><a href="{p.a("home")}">JHF Labs</a></footer>''', index=False)
 
 def about(p):
     A = p.T.ABOUT
@@ -332,6 +346,7 @@ def build():
             app(Page(lang, k), k); keys.append((lang, k))
             for s, fn in subs.items():
                 fn(Page(lang, f"{k}.{s}"), k); keys.append((lang, f"{k}.{s}"))
+        get(Page(lang, "capy.get"), "capy")  # fora do sitemap: é a chegada dos anúncios
         for k in SOON:
             for s in ("support", "privacy"):
                 subs[s](Page(lang, f"{k}.{s}"), k)

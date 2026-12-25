@@ -13,7 +13,7 @@ GITHUB = "https://github.com/snvinni"
 # Vazio = não aparece no site.
 LINKEDIN = ""
 FOTO = ""       # ex.: "assets/img/foto.webp" (retrato, 4:5)
-CAPY_IOS = ""   # link da App Store quando o Capy sair para iPhone
+CAPY_IOS = "https://apps.apple.com/app/id6851179642"
 
 PLAY = "https://play.google.com/store/apps/details?id="
 TAKEONE_IOS = "https://apps.apple.com/app/take-one/id6765488263"
