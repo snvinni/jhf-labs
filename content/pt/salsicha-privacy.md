@@ -15,16 +15,18 @@ Fases vencidas, estrelas, dicas, roupas dos cachorros e ajustes. Não recebemos 
 
 ## Medição de uso, só se você aceitar
 
-A partir da versão 1.0.1, no Android, o jogo pergunta na primeira abertura se pode medir como você joga. Se você disser não, nada é medido, e o jogo é o mesmo. Se disser sim, o Google Analytics recebe:
+A partir da versão 1.0.1, no Android, o jogo pergunta, ao abrir essa versão pela primeira vez, se pode medir como você joga. Se você disser não, nada é medido, e o jogo é o mesmo. Se disser sim, o Google Analytics recebe:
 
 - **Fases:** as que você começa, vence, deixa ou em que trava, com toques, toques desfeitos, recomeços, dicas e tempo.
-- **Uso do jogo:** quando você abre, atualiza ou desinstala, as telas vistas e o tempo de uso.
-- **Aparelho:** modelo, sistema, idioma e versão do jogo.
-- **Região aproximada:** tirada do endereço IP.
-- **Origem da instalação:** por exemplo, um anúncio nosso.
-- **Um código sorteado para esta instalação:** não é o identificador de publicidade e não diz quem você é.
+- **Uso do jogo:** quando você abre, atualiza, desinstala ou limpa os dados do jogo, as telas vistas e o tempo de uso.
+- **Aparelho:** marca, modelo, tela, sistema e atualizações dele, idioma e versão do jogo.
+- **Região aproximada:** país, região e cidade, estimados pelo endereço IP.
+- **Origem da instalação:** a loja e, por exemplo, um anúncio nosso.
+- **Códigos sorteados para esta instalação**, do Google Analytics e do Firebase: não são o identificador de publicidade e não dizem quem você é.
 
-Usamos isso para melhorar o jogo e saber se os nossos anúncios funcionam. Para isso, parte desses dados pode ir também para o Google Ads. Eles não são usados para escolher anúncios para você. O Google pode tratá-los em outros países.
+Usamos isso para melhorar o jogo e saber se os nossos anúncios funcionam. Para saber dos anúncios, parte desses dados pode ir também para o Google Ads. Nenhum deles é usado para escolher anúncios para você. O Google pode tratá-los em outros países.
+
+Na medição, vemos ações ligadas a um código sorteado, sem saber quem é você. Veja [como o Google usa esses dados](https://policies.google.com/technologies/partner-sites).
 
 ## Dados usados pelos anúncios
 
@@ -41,7 +43,7 @@ Dos anúncios, a JHF Labs só vê totais, como quantos apareceram e quanto rende
 
 ## Suas escolhas
 
-- **Medição:** mude a resposta quando quiser em Ajustes, "Ajudar a melhorar o jogo". Ao desligar, o envio para e o código sorteado é trocado.
+- **Medição:** mude a resposta quando quiser em Ajustes, "Ajudar a melhorar o jogo". Ao desligar, o envio para e o código do Google Analytics é trocado.
 - **Vídeo por dica:** só aparece se você escolher ver.
 - **Consentimento:** no Espaço Econômico Europeu, no Reino Unido e na Suíça, o jogo pergunta antes de mostrar anúncios. Você pode recusar e continuar jogando. Para mudar a resposta: Ajustes, Escolhas de anúncios.
 - **Identificador de publicidade:** no Android, você pode redefinir ou apagar o seu nos ajustes do aparelho, em Privacidade, Anúncios.
@@ -49,7 +51,7 @@ Dos anúncios, a JHF Labs só vê totais, como quantos apareceram e quanto rende
 
 ## Por quanto tempo
 
-O progresso fica até você apagar. Os dados da medição ligados ao código sorteado ficam 2 meses e são apagados na limpeza mensal seguinte; depois, restam só totais. Os dados dos anúncios seguem os prazos do Google. Tudo viaja criptografado.
+O progresso fica até você apagar. Os dados da medição ligados ao código sorteado ficam 2 meses e são apagados na limpeza mensal seguinte; depois, restam só totais. O que for para o Google Ads segue os prazos do Google. Os dados dos anúncios seguem os prazos do Google. Tudo viaja criptografado.
 
 ## Outros jogos
 
@@ -61,7 +63,7 @@ O jogo é para pessoas de 13 anos ou mais. Não coletamos de propósito dados de
 
 ## Seus direitos e contato
 
-A LGPD e o GDPR garantem a você acesso, correção e exclusão dos seus dados. Escreva para {EMAIL}. Como não guardamos dados que digam quem você é, o pedido sobre medição ou anúncios pode depender do Google, e ajudamos no caminho.
+A LGPD e o GDPR garantem a você acesso, correção e exclusão dos seus dados. Escreva para {EMAIL}. Na medição, não sabemos qual código é o seu, e por isso não conseguimos achar os seus dados para apagar antes: eles somem no prazo acima. Nos anúncios, o pedido pode depender do Google, e ajudamos no caminho.
 
 ## Mudanças
 

@@ -11,16 +11,18 @@ Vale para el juego Let the Dachs Out (com.jhflabs.salsicha), para Android y iPho
 
 **Lo que queda en tu dispositivo.** Los niveles, estrellas, pistas, ropa de los perros y ajustes. No recibimos ese archivo. De la medición, recibimos solo lo que se describe a continuación.
 
-**Medición de uso, solo si aceptas.** Desde la versión 1.0.1, en Android, el juego pregunta la primera vez que lo abres si puede medir cómo juegas. Si dices que no, no se mide nada y el juego es el mismo. Si dices que sí, Google Analytics recibe:
+**Medición de uso, solo si aceptas.** Desde la versión 1.0.1, en Android, la primera vez que abres esa versión, el juego pregunta si puede medir cómo juegas. Si dices que no, no se mide nada y el juego es el mismo. Si dices que sí, Google Analytics recibe:
 
 - **Niveles:** los que empiezas, superas, dejas o en los que te atascas, con toques, toques deshechos, reinicios, pistas y tiempo.
-- **Uso del juego:** cuándo lo abres, actualizas o desinstalas, las pantallas vistas y el tiempo de uso.
-- **Dispositivo:** modelo, sistema, idioma y versión del juego.
-- **Región aproximada:** estimada a partir de la dirección IP.
-- **Origen de la instalación:** por ejemplo, un anuncio nuestro.
-- **Un código aleatorio para esta instalación:** no es el identificador de publicidad y no dice quién eres.
+- **Uso del juego:** cuándo lo abres, actualizas, desinstalas o borras sus datos, las pantallas vistas y el tiempo de uso.
+- **Dispositivo:** marca, modelo, pantalla, sistema y sus actualizaciones, idioma y versión del juego.
+- **Región aproximada:** país, región y ciudad, estimados a partir de la dirección IP.
+- **Origen de la instalación:** la tienda y, por ejemplo, un anuncio nuestro.
+- **Códigos aleatorios para esta instalación**, de Google Analytics y de Firebase: no son el identificador de publicidad y no dicen quién eres.
 
-Lo usamos para mejorar el juego y saber si nuestros anuncios funcionan. Para eso, parte de estos datos puede ir también a Google Ads. No se usan para elegir anuncios para ti. Google puede tratarlos en otros países.
+Lo usamos para mejorar el juego y saber si nuestros anuncios funcionan. Para saber de los anuncios, parte de estos datos puede ir también a Google Ads. Ninguno se usa para elegir anuncios para ti. Google puede tratarlos en otros países.
+
+En la medición, vemos acciones ligadas a un código aleatorio, sin saber quién eres. Mira [cómo usa Google estos datos](https://policies.google.com/technologies/partner-sites?hl=es).
 
 **Datos usados por los anuncios.** Desde la versión 1.1, Google AdMob recibe de tu dispositivo:
 
@@ -33,18 +35,18 @@ Sirven para mostrar y medir los anuncios, no repetir siempre el mismo y evitar f
 
 **Tus opciones.**
 
-- **Medición:** cambia tu respuesta cuando quieras en Ajustes, "Ayudar a mejorar el juego". Al desactivarla, el envío se detiene y el código aleatorio se reemplaza.
+- **Medición:** cambia tu respuesta cuando quieras en Ajustes, "Ayudar a mejorar el juego". Al desactivarla, el envío se detiene y el código de Google Analytics se reemplaza.
 - **Video por pista:** solo aparece si eliges verlo.
 - **Consentimiento:** en el Espacio Económico Europeo, el Reino Unido y Suiza, el juego pregunta antes de mostrar anuncios. Puedes decir que no y seguir jugando. Para cambiar la respuesta: Ajustes, Opciones de anuncios.
 - **Identificador de publicidad:** en Android, puedes restablecer o borrar el tuyo en los ajustes del dispositivo, en Privacidad, Anuncios.
 - **Borrar tu progreso:** desinstala el juego. Si la copia de seguridad del sistema está activa, borra también la copia en tu cuenta de Google o en iCloud.
 
-**Por cuánto tiempo.** El progreso queda hasta que lo borres. Los datos de la medición ligados al código aleatorio se guardan 2 meses y se borran en la limpieza mensual siguiente; después solo quedan totales. Los datos de los anuncios siguen los plazos de Google. Todo viaja cifrado.
+**Por cuánto tiempo.** El progreso queda hasta que lo borres. Los datos de la medición ligados al código aleatorio se guardan 2 meses y se borran en la limpieza mensual siguiente; después solo quedan totales. Lo que vaya a Google Ads sigue los plazos de Google. Los datos de los anuncios siguen los plazos de Google. Todo viaja cifrado.
 
 **Otros juegos.** El panel "Más juegos" abre la tienda de tu dispositivo. A partir de ahí valen las reglas de la tienda. En Android, el enlace le dice a la tienda que la visita vino de este juego, sin identificarte.
 
 **Edad.** El juego es para personas de 13 años o más. No recopilamos a propósito datos de niños menores de esa edad. Si crees que ocurrió, escríbenos.
 
-**Tus derechos y contacto.** El GDPR y la LGPD de Brasil te dan derecho a acceder a tus datos, corregirlos y borrarlos. Escribe a {EMAIL}. Como no guardamos datos que digan quién eres, un pedido sobre la medición o los anuncios puede depender de Google, y te ayudamos con él.
+**Tus derechos y contacto.** El GDPR y la LGPD de Brasil te dan derecho a acceder a tus datos, corregirlos y borrarlos. Escribe a {EMAIL}. En la medición, no sabemos qué código es el tuyo y por eso no podemos encontrar tus datos para borrarlos antes: desaparecen en el plazo indicado arriba. En los anuncios, el pedido puede depender de Google, y te ayudamos con él.
 
 **Cambios.** Si esta política cambia, la nueva versión aparecerá aquí, con la fecha, antes del cambio.
