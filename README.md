@@ -29,6 +29,10 @@ O Salsicha ainda não foi lançado: tem só privacidade e suporte (`/salsicha/pr
 
 Para os outros, troque `capy` por `takeone` ou `cidinha`. Neles, a exclusão fica em `/excluir-conta/` e `/delete-account/`.
 
+## Link para baixar o Capy
+
+`/capy/baixar/` (e `/en/capy/download/`) é o link da bio e dos anúncios: no celular abre a loja do aparelho, e no computador mostra as duas. Para ver a página no celular sem sair dela, use `?escolher`. A origem vai no endereço, por exemplo `?utm_source=instagram&utm_medium=bio&utm_campaign=perfil`.
+
 ## Publicar
 
 O GitHub Pages publica a branch `main`, pasta raiz: https://snvinni.github.io/jhf-labs/

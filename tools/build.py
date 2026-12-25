@@ -220,7 +220,7 @@ def app(p, k):
 </main>''')
 
 def get(p, k):
-    """Página curta para links de anúncio e da bio: só as duas lojas. assets/site.js põe na frente a loja do aparelho
+    """Página curta para links de anúncio e da bio: só as duas lojas. No celular, assets/site.js abre direto a loja do aparelho
     e passa adiante, para o Google Play, a origem que veio no endereço (utm_source, utm_medium e utm_campaign)."""
     a, L = p.T.APPS[k], LOOK[k]
     G = a["get"]
