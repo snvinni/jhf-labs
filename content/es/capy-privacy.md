@@ -1,6 +1,6 @@
 ## Política de privacidad de Capy en español
 
-Se aplica al juego **Capy** (com.jhflabs.capy), para Android y iPhone, creado por **JHF Labs**. Actualizada el 24 de diciembre de 2026.
+Se aplica al juego **Capy** (com.jhflabs.capy), para Android y iPhone, creado por **JHF Labs**. Actualizada el 26 de diciembre de 2026.
 
 ## En resumen
 
@@ -12,7 +12,8 @@ Se aplica al juego **Capy** (com.jhflabs.capy), para Android y iPhone, creado po
 ## Qué datos y para qué
 
 - **Anuncios (Google AdMob):** identificador de publicidad y otros identificadores del dispositivo, dirección IP (con la que se estima la región), interacciones con los anuncios y datos de diagnóstico. Sirven para mostrar y medir anuncios y evitar el fraude.
-- **Uso del juego (Google Analytics para Firebase):** pasos del tutorial, niveles empezados, superados y abandonados, estrellas, pistas, vidas perdidas, tiempo, mundos alcanzados y abiertos, Laguna del día, crías y sus adornos, álbum, anuncios y ofertas mostrados, cuándo abres la opción de compartir y cuándo el juego pide una reseña, modelo del dispositivo, versión de Android o de iOS, idioma, país y un identificador de la instalación. Sirven para mejorar el juego. No los usamos para personalizar anuncios.
+- **Uso del juego (Google Analytics para Firebase):** pasos del tutorial, niveles empezados, superados y abandonados, estrellas, pistas, vidas perdidas, tiempo, mundos alcanzados y abiertos, Laguna del día, crías y sus adornos, el adorno que usa la mamá, álbum, si el aviso se ofreció, se activó, se negó o se apagó y si abrió el juego, toques en la lista de nuestros otros juegos, anuncios y ofertas mostrados, cuándo abres la opción de compartir y cuándo el juego pide una reseña, modelo del dispositivo, versión de Android o de iOS, idioma, país y un identificador de la instalación. Sirven para mejorar el juego. No los usamos para personalizar anuncios.
+- **Aviso de la laguna del día:** solo existe si lo activas. Se programa en tu propio dispositivo, y la hora que eliges no sale de él. Para apagarlo: Ajustes, en el juego, o los ajustes del celular.
 - **Fallos (Firebase Crashlytics):** cuando el juego se cierra solo, qué hacía en ese momento, el modelo del dispositivo y un identificador de la instalación. Sirven para corregir el error.
 
 Si compras la versión sin anuncios, el pago lo gestiona Google Play, en Android, o Apple, en iPhone. No recibimos los datos de tu tarjeta; solo registramos que se hizo la compra.

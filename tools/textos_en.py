@@ -20,7 +20,7 @@ HOME = dict(
 )
 
 APPS = dict(
-    capy=dict(updated="Updated December 24, 2026", de="Capy", kind="Logic game",
+    capy=dict(updated="Updated December 26, 2026", de="Capy", kind="Logic game",
         pitch="Draw a single path, cross the whole pond and gather the pups in order.",
         line="The pups have wandered all over the pond. Draw a single path with your finger, cross every square and gather them in order.",
         art="Mama capybara swims with four pups at sunset",

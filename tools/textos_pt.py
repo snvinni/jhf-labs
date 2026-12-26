@@ -20,7 +20,7 @@ HOME = dict(
 )
 
 APPS = dict(
-    capy=dict(updated="Atualizada em 24 de dezembro de 2026", de="do Capy", kind="Jogo de lógica",
+    capy=dict(updated="Atualizada em 26 de dezembro de 2026", de="do Capy", kind="Jogo de lógica",
         pitch="Trace um só caminho, passe por toda a lagoa e junte os filhotes na ordem.",
         line="Os filhotes se espalharam pela lagoa. Trace um só caminho com o dedo, passe por todas as casas e junte todos na ordem.",
         art="A mamãe capivara nada com quatro filhotes ao pôr do sol",
