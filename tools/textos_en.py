@@ -99,7 +99,7 @@ APPS = dict(
         data=[("You", "Name and phone. Email, photo and Pix key are optional."), ("Your customers", "The name, phone, email and photo you add."), ("Your sales", "Products, amounts, installments and dates.")],
         who=[("Google Firebase", "Sign-in and cloud copy, only if you use an account."), ("Google Play", "Subscription payment."), ("Advertisers", "None. The app has no ads and doesn't sell data.")],
         you=[("Stay offline", "The whole app works without an account."), ("Photos", "The app only uses the images you choose."), ("Delete", "In the app's Profile, and through support.")]),
-    salsicha=dict(name="Let the Dachs Out", de="Let the Dachs Out", updated="Updated December 25, 2026", kind="Puzzle",
+    salsicha=dict(name="Let the Dachs Out", de="Let the Dachs Out", updated="Updated December 26, 2026", kind="Puzzle",
         pitch="Let the dachshunds out of the yard, one at a time.",
         line="The yard is packed with dachshunds, all in each other's way. Tap one and it walks where its nose points. Let them all out in the right order!",
         art="A dachshund made of stitched felt stretches in the sun, with three dressed-up friends behind",

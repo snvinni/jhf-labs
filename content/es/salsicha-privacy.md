@@ -1,6 +1,6 @@
 ## Política de privacidad en español
 
-Vale para el juego Let the Dachs Out (com.jhflabs.salsicha), para Android y iPhone, hecho por JHF Labs. Actualizada el 25 de diciembre de 2026.
+Vale para el juego Let the Dachs Out (com.jhflabs.salsicha), para Android y iPhone, hecho por JHF Labs. Actualizada el 26 de diciembre de 2026.
 
 - El juego no pide cuenta, nombre, correo ni acceso a ubicación, fotos o contactos.
 - Tu progreso queda en tu dispositivo y, si usas la copia de seguridad del sistema, en tu cuenta de Google (Android) o en iCloud (iPhone).

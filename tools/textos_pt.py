@@ -99,7 +99,7 @@ APPS = dict(
         data=[("Você", "Nome e telefone. E-mail, foto e chave Pix são opcionais."), ("Seus clientes", "Nome, telefone, e-mail e foto que você cadastrar."), ("Suas vendas", "Produtos, valores, parcelas e datas.")],
         who=[("Google Firebase", "Login e cópia na nuvem, só se você entrar com uma conta."), ("Google Play", "Pagamento da assinatura."), ("Anunciantes", "Ninguém. O app não exibe anúncios nem vende dados.")],
         you=[("Ficar offline", "O app funciona inteiro sem conta."), ("Fotos", "O app usa só as imagens que você escolher."), ("Excluir", "Pelo Perfil, no app, e pelo suporte.")]),
-    salsicha=dict(name="Sai, Salsicha!", de="do Sai, Salsicha!", updated="Atualizada em 25 de dezembro de 2026", kind="Quebra-cabeça",
+    salsicha=dict(name="Sai, Salsicha!", de="do Sai, Salsicha!", updated="Atualizada em 26 de dezembro de 2026", kind="Quebra-cabeça",
         pitch="Solte os cachorros salsicha do quintal, cada um na sua vez.",
         line="O quintal está entupido de cachorros salsicha, uns travando os outros. Toque em um e ele anda para onde o focinho aponta. Solte todos na ordem certa!",
         art="Um cachorro salsicha de feltro bordado se espreguiça ao sol, com três amigos vestidos atrás",
